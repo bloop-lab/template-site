@@ -1,9 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Templating
 
-## Getting Started
+To clone a template branch:
+```bash
+git clone -b <template-name> --single-branch https://github.com/bloop-lab/template-site.git`
+```
 
-First, run the development server:
+To create a template:
+```bash
+git checkout main
 
+# Create the branch
+git checkout -b <template-name>
+
+# Add dev branch to your template
+git checkout -b <template-name>/dev
+```
+
+**IMPORTANT - Never merge your template into main.**
+
+# Launching, testing, building.
+
+## Development server:
 ```bash
 npm run dev
 # or
@@ -14,9 +31,15 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production mode server:
+```bash
+npm start
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build the app for production:
+```bash
+npm run build
+```
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
