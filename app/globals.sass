@@ -1,14 +1,82 @@
 /* @import "tailwindcss" */
 
-$background: #ffffff
-$foreground: #171717
+//gruvbox
+$col-bg: #282828
+$col-bg-hard: #1D2021
+$col-bg-soft: #32302F
+$col-fg: #EBDBB2
+$col-gray: #928374
+$col-red:  	#CC241D
+$col-green: #98971A
+$col-yellow: #D79921
+$col-blue:  	#458588
+$col-purple: #B16286
+$col-aqua: #689D6A
+$col-orange: #D65D0E
+$col-red-bright: #FB4934
+$col-green-bright: #B8BB26
+$col-yellow-bright: #FABD2F
+$col-blue-bright: #83A598
+$col-purple-bright: #D3869B
+$col-aqua-bright: #8EC07C
+$col-orange-bright: #FE8019
+$col-text: $col-fg
+
+$shadow-fg: 0.1rem 0.1rem 0.5rem rgba(black, 0.5)
+
+// input
+$col-input-bg: $col-bg-soft
+$col-input-bg-hover: $col-bg
+$col-input-bg-focus: $col-bg-hard
 
 @media (prefers-color-scheme: dark)
   :root
     $background: #0a0a0a
     $foreground: #ededed
 
+*
+  font-family: var(--font-noto-sans)
+
+*:focus
+  outline: none
+
 body
-  background: $background
-  color: $foreground
+  background: $col-bg
+  color: $col-fg
   font-family: Arial, Helvetica, sans-serif
+
+
+
+/* ############# */
+/* ### Utils ### */
+/* ############# */
+inline
+  display: inline
+
+
+/* ############################# */
+/* ### component-related CSS ### */
+/* ############################# */
+
+//this is a div with content-writable
+.TextField
+  $h-padding: 0.4rem
+  $v-padding: 0.3rem
+
+  padding: $v-padding $h-padding
+  color: $col-fg /* text color */
+  min-width: 6rem
+  min-height: 1rem
+  width: fit-content
+  background-color: $col-input-bg
+  outline: none
+  border: 1 solid $col-gray
+  border-radius: 0.3rem
+  transition: background-color box-shadow border
+  transition-duration: 250ms
+.TextField:hover
+  background-color:$col-input-bg-hover
+.TextField:focus
+  border-width: 0.1rem
+  background-color:$col-input-bg-focus
+  box-shadow: $shadow-fg

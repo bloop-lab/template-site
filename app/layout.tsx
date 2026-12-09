@@ -3,12 +3,12 @@ import { Noto_Sans, Noto_Sans_Mono } from "next/font/google";
 import "./globals.sass";
 
 const notoSans = Noto_Sans({
-  variable: "--font-geist-sans",
+  variable: "--font-noto-sans",
   subsets: ["latin"],
 });
 
 const notoMono = Noto_Sans_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-noto-mono",
   subsets: ["latin"],
 });
 
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased`}
+      className={`h-full antialiased ${notoMono.variable} ${notoSans.variable}`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
