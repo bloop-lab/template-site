@@ -23,7 +23,7 @@ git checkout <template-name>
 git pull
 
 git merge main
-# this pulls main into the template. Expect having to merge.
+# this pulls main into the template. Expect having to manually merge.
 ```
 
 **IMPORTANT - Never merge your template into main.**
