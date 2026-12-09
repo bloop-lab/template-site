@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  sassOptions: {
+    additionalData: `$red:red`,
+    implementation: 'sass-embedded',
+  }
 };
 
 export default nextConfig;
