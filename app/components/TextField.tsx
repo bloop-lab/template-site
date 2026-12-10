@@ -70,7 +70,6 @@ export default function TextField(props: TextFieldProps) {
     moddedStyle.width = width ? width +"rem" : "fit-content"
     moddedStyle.height = height ? height+"rem" : "fit-content"
   }
-  console.log(moddedStyle)
 
   return <div className={`TextFieldWrapper ${className ?? ""}`} style={moddedStyle ?? {}} >
     {label ? <p className="TextFieldLabel">{ label }</p> : ""}
