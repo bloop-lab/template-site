@@ -8,8 +8,10 @@ export default function Home() {
 
   return (
     <div>
-      <p>TextField: {text}</p>
-      <TextField onInput={setText}></TextField>
+      <p>sl TextField: {text}</p>
+      <TextField onInput={setText} label="single-line TextField"></TextField>
+      <br />
+      <TextField multiline label="multiline TextField" width={20} height={20}></TextField>
     </div>
   );
 }
