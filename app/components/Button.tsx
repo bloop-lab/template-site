@@ -1,0 +1,49 @@
+import { CSSProperties } from "react";
+
+interface ButtonProps{
+  label?: string
+  className?: string
+  style?: CSSProperties
+  width?: number
+  height?: number
+  onClick?: () => void
+  fat?: boolean
+  mode?: "Default" | "Green" | "Red" | "Blue" | "Yellow" | "Purple" | "Aqua" | "Orange"
+}
+
+/**
+ * Create a prestyled button
+ * @param props.label the button's inside text
+ * @param props.className the classlist
+ * @param props.style the style (properties width and height are overriden.)
+ * @param props.width width of the button in rem (default: fit-content)
+ * @param props.height height of the button in rem (default: auto)
+ * @param props.onClick function to run when the button is clicked
+ * @param props.fat make the button bigger
+ * @param props.mode give the button a certain color
+ * @author Nola Bellerose
+ */
+export default function Button(props: ButtonProps) {
+  const {
+    label,
+    className,
+    style,
+    width,
+    height,
+    onClick,
+    fat,
+    mode
+  } = props
+
+  const moddedStyle = { ...style}
+  moddedStyle.width = width ? width+"rem" : "fit-content"
+  moddedStyle.height = height ? height+"rem" : "auto"
+
+  return <div
+    className={`Button ${fat ? "fat" : ""} ${className ?? ""} ${mode ?? ""}`}
+    style={moddedStyle ?? {}}
+    onClick={onClick}
+  >
+    <p className="ButtonLabel">{label}</p>
+  </div>
+}

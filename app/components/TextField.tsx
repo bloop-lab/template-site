@@ -14,6 +14,8 @@ interface TextFieldProps{
   style?: CSSProperties
   width?: number
   height?: number
+  mode?: "Default" | "Password"
+  spellcheck?: boolean
 }
 
 /**
@@ -27,8 +29,9 @@ interface TextFieldProps{
  * @param props.style styles to pass to the wrapper. Properties width and height are overriden. Use the respective properties to edit them.
  * @param props.width change the width of the input in rem. defaults to "fit-content"
  * @param props.height change the height of the input in rem. defaults to "fit-content"
+ * @param props.mode set to "Password" to hide characters
+ * @param props.spellcheck whether or not to enable spellcheck. default false.
  * @author Nola Bellerose
- * @returns
  */
 export default function TextField(props: TextFieldProps) {
   const {
@@ -41,6 +44,8 @@ export default function TextField(props: TextFieldProps) {
     style,
     width,
     height,
+    mode,
+    spellcheck
   } = props
 
   const divRef = useRef<HTMLDivElement>(null);
@@ -66,14 +71,14 @@ export default function TextField(props: TextFieldProps) {
     }
   }, [value, returnHTML]);
   const moddedStyle = {...style}
-  if (moddedStyle) {
-    moddedStyle.width = width ? width +"rem" : "fit-content"
-    moddedStyle.height = height ? height+"rem" : "fit-content"
-  }
+  moddedStyle.width = width ? width +"rem" : "fit-content"
+  moddedStyle.height = height ? height + "rem" : "fit-content"
+  if (mode === "Password") moddedStyle.fontFamily = "Password"
 
   return <div className={`TextFieldWrapper ${className ?? ""}`} style={moddedStyle ?? {}} >
     {label ? <p className="TextFieldLabel">{ label }</p> : ""}
     <div contentEditable
+      spellCheck={spellcheck ?? false}
       onInput={(e) => {
         if (onInput) onInput(returnHTML ? e.currentTarget.innerHTML : e.currentTarget.innerText)
       }}
@@ -86,6 +91,9 @@ export default function TextField(props: TextFieldProps) {
         }
       }}
       className={`TextField ${multiline ? "multiline" : ""}`}
+      style={{
+        fontFamily: mode === "Password" ? "Password" : ""
+      }}
     />
   </div>
 }
