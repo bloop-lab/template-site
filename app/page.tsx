@@ -25,7 +25,7 @@ export default function Home() {
           <TextField multiline label="multiline TextField" width={20} />
           <Button label="Small Button" width={20} />
           <Button label="Disabled Button" width={20} disabled />
-          <Button label="Blended Button" width={20} blended/>
+          <Button label="Blended Button" width={20} blendMode="no-bg" />
           <Button label="FAT BUTTON" fat width={15} />
           <div style={{
             display:"flex"
