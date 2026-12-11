@@ -57,7 +57,7 @@ export default function Home() {
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
-              gridRowGap: "0.2rem"
+              gridRowGap: "0.5rem"
             }}
           >
             <style>{`
@@ -71,7 +71,8 @@ export default function Home() {
             <label>Checkbox : </label> <Checkbox checked={check} onClick={setCheck} size={1} />
             <label>Checked : </label> <Checkbox checked onClick={setCheck} size={1} />
             <label>Cross : </label> <Checkbox checked onClick={setCheck} size={1} type="cross" />
-            <label>Dot : </label> <Checkbox checked onClick={setCheck} size={1} type="dot"/>
+            <label>Dot : </label> <Checkbox checked onClick={setCheck} size={1} type="dot" />
+            <label>Disabled : </label> <Checkbox checked onClick={setCheck} size={1} disabled/>
           </div>
         </div>
       </div>
