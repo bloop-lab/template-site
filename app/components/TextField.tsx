@@ -35,7 +35,7 @@ interface TextFieldProps{
  * @param props.spellcheck whether or not to enable spellcheck. default false.
  * @author Nola Bellerose
  */
-export default function RichTextField(props: TextFieldProps) {
+export default function TextField(props: TextFieldProps) {
   const {
     disabled,
     value,
