@@ -19,7 +19,7 @@ export default function Home() {
         }}>
           <p>sl TextField: {text}</p>
           <TextField onInput={setText} label="TextField" width={20} />
-          <TextField label="Password Field" width={20} mode="Password" />
+          <TextField label="Password Field" width={20} type="password" />
           <TextField label="Disabled Field" width={20} disabled />
           <TextField multiline label="multiline TextField" width={20} />
           <Button label="Small Button" width={20} />

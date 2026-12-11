@@ -14,13 +14,13 @@ interface TextFieldProps{
   className?: string
   style?: CSSProperties
   width?: number
-  height?: number
-  mode?: "Default" | "Password"
+  rows?: number
+  type?: "text" | "password" | "email"
   spellcheck?: boolean
 }
 
 /**
- * Create a div that serves as an input text.
+ * Create a div that serves as a rich text field.
  * @param props.value default value
  * @param props.onInput function to retrieve the value of the field
  * @param props.returnHTML whether or not the whole HTML should be returned in the onInput. Defaults to stripping the html.
@@ -34,7 +34,7 @@ interface TextFieldProps{
  * @param props.spellcheck whether or not to enable spellcheck. default false.
  * @author Nola Bellerose
  */
-export default function TextField(props: TextFieldProps) {
+export default function RichTextField(props: TextFieldProps) {
   const {
     disabled,
     value,
@@ -45,16 +45,17 @@ export default function TextField(props: TextFieldProps) {
     className,
     style,
     width,
-    height,
-    mode,
+    rows,
+    type,
     spellcheck
   } = props
 
-  const divRef = useRef<HTMLDivElement>(null);
+  const eRef = useRef<HTMLTextAreaElement>(null);
+  const eRef2 = useRef<HTMLInputElement>(null);
   const lastEmittedRef = useRef<string | null>(null);
 
-  useEffect(() => { //anonymous function made by AI, reviewed by Nola
-    const el = divRef.current
+  useEffect(() => { //anonymous function made by AI, heavily reviewed by Nola
+    const el = eRef.current ?? eRef2.current
     if (!el) return
 
     // Skip sync if this update came from the user's own typing
@@ -78,33 +79,55 @@ export default function TextField(props: TextFieldProps) {
     style={{
       ...style,
       width: width ? width +"rem" : "fit-content",
-      height: height ? height + "rem" : "fit-content",
-      fontFamily: mode === "Password"? "Password" : "inherit"
+      height: "auto",
     }}
   >
-    {label ? <p className="TextFieldLabel">{ label }</p> : ""}
-    <div contentEditable={!(disabled ?? false)}
-      ref={divRef}
-      spellCheck={spellcheck ?? false}
-      onInput={(e) => {
-        const content = returnHTML
-          ? e.currentTarget.innerHTML
-          : e.currentTarget.innerText
-        lastEmittedRef.current = content
-        onInput?.(content)
-      }}
-      onBeforeInput={(e) => {
-        //block the \n if input is not multiline.
-        if (multiline) return
-        const nativeEvent = e.nativeEvent as InputEvent
-        if (nativeEvent.data === "\n") {
-          e.preventDefault();
-        }
-      }}
-      className={`TextField ${multiline ? "multiline" : ""}`}
-      style={{
-        fontFamily: mode === "Password" ? "Password" : ""
-      }}
-    />
+    {label ? <p className="TextFieldLabel">{label}</p> : ""}
+    {
+      multiline ? <textarea
+        disabled={(disabled ?? false)}
+        ref={eRef}
+        rows={multiline ? (rows ?? 5) : 1}
+        spellCheck={spellcheck ?? false}
+        onInput={(e) => {
+          const content = returnHTML
+            ? e.currentTarget.innerHTML
+            : e.currentTarget.innerText
+          lastEmittedRef.current = content
+          onInput?.(content)
+        }}
+        onBeforeInput={(e) => {
+          //block the \n if input is not multiline.
+          if (multiline) return
+          const nativeEvent = e.nativeEvent as InputEvent
+          if (nativeEvent.data === "\n") {
+            e.preventDefault();
+          }
+        }}
+        className={`TextField ${multiline ? "multiline" : ""}`}
+      /> : <input
+        disabled={(disabled ?? false)}
+          ref={eRef2}
+          type={type ?? "text"}
+        spellCheck={spellcheck ?? false}
+        onInput={(e) => {
+          const content = returnHTML
+            ? e.currentTarget.innerHTML
+            : e.currentTarget.innerText
+          lastEmittedRef.current = content
+          onInput?.(content)
+        }}
+        onBeforeInput={(e) => {
+          //block the \n if input is not multiline.
+          if (multiline) return
+          const nativeEvent = e.nativeEvent as InputEvent
+          if (nativeEvent.data === "\n") {
+            e.preventDefault();
+          }
+        }}
+        className={`TextField ${multiline ? "multiline" : ""}`}
+      />
+    }
+
   </div>
 }
