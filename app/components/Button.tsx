@@ -11,7 +11,7 @@ interface ButtonProps{
   fat?: boolean
   mode?: "Default" | "Green" | "Red" | "Blue" | "Yellow" | "Purple" | "Aqua" | "Orange"
   nerdFontClass?: string
-  blended?: boolean
+  blendMode?: "default" | "no-shadow" | "no-border" | "theme-bg" | "no-bg"
 }
 
 /**
@@ -25,7 +25,7 @@ interface ButtonProps{
  * @param props.fat make the button bigger
  * @param props.mode give the button a certain color
  * @param props.nerdFontClass this overrides the label and shows a nerdfont icon instead
- * @param props.blended if the button should blend with the background instead of pop-out
+ * @param props.blendMode How should the button be blended (incremental) default > no-shadow > no-border > theme-bg > no-bg
  * @author Nola Bellerose
  */
 export default function Button(props: ButtonProps) {
@@ -40,7 +40,7 @@ export default function Button(props: ButtonProps) {
     fat,
     mode,
     nerdFontClass,
-    blended
+    blendMode
   } = props
 
   const moddedStyle = { ...style}
@@ -48,7 +48,7 @@ export default function Button(props: ButtonProps) {
   moddedStyle.height = height ? height+"rem" : "auto"
 
   return <div
-    className={`Button ${fat ? "fat" : ""} ${className ?? ""} ${mode ?? ""} ${disabled ? "disabled" : ""} ${blended ? "blended" : ""}`}
+    className={`Button ${fat ? "fat" : ""} ${className ?? ""} ${mode ?? ""} ${disabled ? "disabled" : ""} ${blendMode ?? ""}`}
     style={moddedStyle ?? {}}
     onClick={() => { if (onClick && !disabled) onClick() }}
   >

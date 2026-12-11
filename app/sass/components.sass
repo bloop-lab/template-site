@@ -89,14 +89,19 @@
   p
     letter-spacing: 0.3rem
     font-weight: 600
-.Button.blended
-  border: none
+// "default" | "no-shadow" | "no-border" | "theme-bg" | "no-bg"
+.Button.no-shadow, .Button.no-border, .Button.theme-bg, .Button.no-bg
   box-shadow: none
+.Button.no-border, .Button.theme-bg, .Button.no-bg
+  border: none
+.Button.theme-bg
+  background-color: theme.$col-bg
+.Button.no-bg
   background-color: transparent
 .Button:hover
   transform: scale(105%)
   background-color: theme.$col-input-bg-hover
-.Button.blended:hover
+.Button.theme-bg:hover, .Button.no-bg:hover
   background-color: theme.$col-input-bg-focus
 .Button.Green
   background-color: theme.$col-green
