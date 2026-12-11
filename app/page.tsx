@@ -77,7 +77,11 @@ export default function Home() {
             <label>Disabled : </label> <Checkbox checked onClick={setCheck} size={1} disabled/>
           </div>
         </div>
-        <RichTextField multiline label="RichTextField" width={30}></RichTextField>
+        <div style={{
+          margin:"0rem 2rem"
+        }}>
+          <RichTextField multiline label="RichTextField" width={30} />
+        </div>
       </div>
     </div>
   );

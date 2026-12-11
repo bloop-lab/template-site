@@ -69,6 +69,7 @@
   border-radius: variables.$border-radius
   display: flex
   justify-content: center
+  align-items: center
   cursor: pointer
   border: variables.$border-rim
   transition: transform background-color
@@ -157,25 +158,37 @@
   height: fit-content
   padding: 0.8rem 0.4rem 0.4rem
 .RichTextFieldBar
-  padding: 0 0.2rem
-  display: flex
-  align-items: center
   grid-area: 1 / 1
+  padding: 0 0.2rem
+  display: grid
+  grid-template-columns: auto auto 1fr
+  column-gap: 1rem
+  align-items: center
   position: relative
   top: -1.8rem
-  width: fit-content
+  width: 100%
   height: fit-content
   margin: 0
   margin-left: -0.3rem
   *
     height: fit-content
-    margin: 0rem 0.5rem
 .RichTextLabel
   margin: 0
+  padding: 0 0.2rem
   background-color: theme.$col-bg
+  grid-column: 1
 .RichTextToolbar
   display: flex
+  background-color: theme.$col-bg
+  width: 100%
+  grid-column: 2
+  border: variables.$border-rim
+  overflow-x: scroll
+  -ms-overflow-style: none /* ie and edge */
+  scrollbar-width: none /*firefox*/
+.RichTextToolbar::-webkit-scrollbar
+  display: none /* hides scroll bar for chrome and similar browsers */
 .RichTextToolbarButton
-  margin: 0
+  margin: 0 0.3rem
 .RichTextFieldInput
   grid-area: 1/1

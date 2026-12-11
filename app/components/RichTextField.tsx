@@ -108,7 +108,15 @@ export default function RichTextField(props: TextFieldProps) {
   }, [value, returnHTML]);
 
   return <LexicalExtensionComposer extension={appExtension} contentEditable={null}>
-    <div className={`TextFieldWrapper RichTextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}>
+    <div
+      className={`TextFieldWrapper RichTextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
+      style={{
+        ...style,
+        width: width ? width +"rem" : "fit-content",
+        height: height ? height + "rem" : "fit-content",
+        fontFamily: mode === "Password"? "Password" : "inherit"
+      }}
+    >
       <div className="RichTextFieldBar">
         <p className="RichTextLabel">{ label}</p>
         <RichTextToolbar />
