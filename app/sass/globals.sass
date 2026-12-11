@@ -1,0 +1,43 @@
+/* @import "tailwindcss" */
+@use "theme.sass"
+@use "variables.sass"
+@use "components.sass"
+
+@import "https://www.nerdfonts.com/assets/css/webfont.css";
+
+@font-face
+  font-family: "Password"
+  src: url("../fonts/password.ttf")
+  font-weight: normal
+  font-style: normal
+
+*
+  color: theme.$col-text
+  font-family: var(--font-noto-sans)
+
+*:focus
+  outline: none
+
+body
+  background: theme.$col-bg
+  color: theme.$col-fg
+  font-family: Arial, Helvetica, sans-serif
+h1
+  color: theme.$col-accent
+  letter-spacing: 0.2rem
+  padding: 1rem 0.5rem
+  border-bottom: variables.$border-normal
+h2
+  color: theme.$col-accent-light
+h3
+  color: theme.$col-gray
+::selection
+  background-color: theme.$col-bg-soft
+
+/* ############# */
+/* ### Utils ### */
+/* ############# */
+inline
+  display: inline
+hidden
+  display: none

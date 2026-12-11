@@ -5,6 +5,7 @@
 import { CSSProperties, useEffect, useRef } from "react"
 
 interface TextFieldProps{
+  disabled?:boolean
   value?: string
   onInput?: (content: string) => void
   returnHTML?: boolean
@@ -35,6 +36,7 @@ interface TextFieldProps{
  */
 export default function TextField(props: TextFieldProps) {
   const {
+    disabled,
     value,
     onInput,
     returnHTML,
@@ -51,17 +53,17 @@ export default function TextField(props: TextFieldProps) {
   const divRef = useRef<HTMLDivElement>(null);
   const lastEmittedRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    const el = divRef.current;
-    if (!el) return;
+  useEffect(() => { //anonymous function made by AI, reviewed by Nola
+    const el = divRef.current
+    if (!el) return
 
     // Skip sync if this update came from the user's own typing
     if (value === lastEmittedRef.current) {
-      lastEmittedRef.current = null;
+      lastEmittedRef.current = null
       return;
     }
 
-    const current = returnHTML ? el.innerHTML : el.innerText;
+    const current = returnHTML ? el.innerHTML : el.innerText
     if (current !== value && value != null) {
       if (!returnHTML) {
         el.innerText = value;
@@ -70,14 +72,15 @@ export default function TextField(props: TextFieldProps) {
       }
     }
   }, [value, returnHTML]);
+
   const moddedStyle = {...style}
   moddedStyle.width = width ? width +"rem" : "fit-content"
   moddedStyle.height = height ? height + "rem" : "fit-content"
   if (mode === "Password") moddedStyle.fontFamily = "Password"
 
-  return <div className={`TextFieldWrapper ${className ?? ""}`} style={moddedStyle ?? {}} >
+  return <div className={`TextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`} style={moddedStyle ?? {}} >
     {label ? <p className="TextFieldLabel">{ label }</p> : ""}
-    <div contentEditable
+    <div contentEditable={ !(disabled ?? false)}
       spellCheck={spellcheck ?? false}
       onInput={(e) => {
         if (onInput) onInput(returnHTML ? e.currentTarget.innerHTML : e.currentTarget.innerText)
@@ -85,7 +88,7 @@ export default function TextField(props: TextFieldProps) {
       onBeforeInput={(e) => {
         //block the \n if input is not multiline.
         if (multiline) return
-        const nativeEvent = e.nativeEvent as InputEvent;
+        const nativeEvent = e.nativeEvent as InputEvent
         if (nativeEvent.data === "\n") {
           e.preventDefault();
         }

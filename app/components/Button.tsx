@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 
 interface ButtonProps{
+  disabled?:boolean
   label?: string
   className?: string
   style?: CSSProperties
@@ -25,6 +26,7 @@ interface ButtonProps{
  */
 export default function Button(props: ButtonProps) {
   const {
+    disabled,
     label,
     className,
     style,
@@ -40,9 +42,9 @@ export default function Button(props: ButtonProps) {
   moddedStyle.height = height ? height+"rem" : "auto"
 
   return <div
-    className={`Button ${fat ? "fat" : ""} ${className ?? ""} ${mode ?? ""}`}
+    className={`Button ${fat ? "fat" : ""} ${className ?? ""} ${mode ?? ""} ${disabled ? "disabled" : ""}`}
     style={moddedStyle ?? {}}
-    onClick={onClick}
+    onClick={() => { if (onClick && !disabled) onClick() }}
   >
     <p className="ButtonLabel">{label}</p>
   </div>

@@ -1,0 +1,110 @@
+/* ############################# */
+/* ### component-related CSS ### */
+/* ############################# */
+
+@use "variables.sass"
+@use "theme.sass"
+
+//this is a div with content-writable
+.TextFieldWrapper
+  padding: 0.8rem 0.6rem 0.6rem
+  border: variables.$border-slight
+  border-radius: variables.$border-radius
+  display: grid
+  grid-template-columns: 1fr
+  grid-template-rows: auto
+  margin: 1rem 0
+.TextFieldLabel
+  background-color: theme.$col-bg
+  padding: 0 0.2rem
+  grid-area: 1 / 1
+  position: relative
+  pointer-events: none
+  top: -1.6rem
+  width: fit-content
+  height: fit-content
+  margin: 0
+  margin-left: -0.3rem
+.TextField
+  grid-area: 1 / 1
+  padding: 0.3rem 0.4rem
+  color: theme.$col-fg /* text color */
+  min-width: 6rem
+  min-height: 1rem
+  width: auto
+  height: auto
+  overflow-x: scroll
+  overflow-y: scroll
+  -ms-overflow-style: none /* ie and edge */
+  scrollbar-width: none /*firefox*/
+  text-wrap: nowrap
+  background-color: theme.$col-input-bg
+  outline: none
+  border-radius: inherit
+  transition: background-color box-shadow border
+  transition-duration: 250ms
+.TextField:hover
+  background-color: theme.$col-input-bg-hover
+.TextField:focus
+  background-color: theme.$col-input-bg-focus
+  box-shadow: 0 0 0.5rem theme.$col-input-bg-focus
+.TextFieldWrapper.disabled
+  opacity: variables.$disabled-opacity
+  pointer-events: none
+.TextFieldWrapper.disabled .TextField
+  background-color: theme.$col-bg
+.TextField::-webkit-scrollbar
+  display: none /* hides scroll bar for chrome and similar browsers */
+
+
+.Button
+  background-color: theme.$col-input-bg
+  padding: 0.5rem 0.5rem
+  margin: 1rem 0
+  border-radius: variables.$border-radius
+  display: flex
+  justify-content: center
+  cursor: pointer
+  border: variables.$border-rim
+  transition: transform background-color
+  transition-duration: 250ms
+  box-shadow: variables.$shadow-fg
+  p
+    pointer-events: none
+    margin: 0
+    padding: 0
+    width: fit-content
+.Button.disabled
+  box-shadow: 0 0 0
+  opacity: variables.$disabled-opacity
+  border: none
+  pointer-events: none
+.Button.fat
+  padding: 1rem 3rem
+  p
+    letter-spacing: 0.3rem
+    font-weight: 600
+.Button:hover
+  transform: scale(105%)
+  background-color: theme.$col-input-bg-hover
+.Button.Green
+  background-color: theme.$col-green
+  border: variables.$border-rim-color-prefix rgba(theme.$col-green-light, 0.4)
+.Button.Red
+  background-color: theme.$col-red
+  border: variables.$border-rim-color-prefix rgba(theme.$col-red-light, 0.4)
+.Button.Blue
+  background-color: theme.$col-blue
+  border: variables.$border-rim-color-prefix rgba(theme.$col-blue-light, 0.4)
+.Button.Yellow
+  background-color: theme.$col-yellow
+  border: variables.$border-rim-color-prefix rgba(theme.$col-yellow-light, 0.4)
+.Button.Purple
+  background-color: theme.$col-purple
+  border: variables.$border-rim-color-prefix rgba(theme.$col-purple-light, 0.4)
+.Button.Aqua
+  background-color: theme.$col-aqua
+  border: variables.$border-rim-color-prefix rgba(theme.$col-aqua-light, 0.4)
+.Button.Orange
+  background-color: theme.$col-orange
+  border: variables.$border-rim-color-prefix rgba(theme.$col-orange-light, 0.4)
