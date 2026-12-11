@@ -108,21 +108,23 @@ export default function RichTextField(props: TextFieldProps) {
   }, [value, returnHTML]);
 
   return <LexicalExtensionComposer extension={appExtension} contentEditable={null}>
-        <div className="editor-container">
-          <RichTextToolbar />
-          <div className="editor-inner">
-            <ContentEditable
-              className="editor-input"
-              aria-label="Rich text editor"
-              aria-placeholder={placeholder ?? ""}
-              placeholder={
-                <div className="editor-placeholder">{placeholder}</div>
-              }
-            />
-            {/*<ExtensionComponent lexical:extension={TreeViewExtension} />*/}
-          </div>
-        </div>
-      </LexicalExtensionComposer>
+    <div className={`TextFieldWrapper RichTextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}>
+      <div className="RichTextFieldBar">
+        <p className="RichTextLabel">{ label}</p>
+        <RichTextToolbar />
+      </div>
+      <ContentEditable
+        className="RichTextField TextField"
+        spellCheck={spellcheck ?? false}
+        aria-label="Rich text editor"
+        aria-placeholder={placeholder ?? ""}
+        placeholder={
+          <div className="editor-placeholder">{placeholder}</div>
+        }
+      />
+      {/*<ExtensionComponent lexical:extension={TreeViewExtension} />*/}
+    </div>
+  </LexicalExtensionComposer>
     /*
   <div
     className={`TextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
