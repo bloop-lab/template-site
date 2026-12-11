@@ -10,6 +10,7 @@ interface ButtonProps{
   onClick?: () => void
   fat?: boolean
   mode?: "Default" | "Green" | "Red" | "Blue" | "Yellow" | "Purple" | "Aqua" | "Orange"
+  nerdFontClass?: string
 }
 
 /**
@@ -22,6 +23,7 @@ interface ButtonProps{
  * @param props.onClick function to run when the button is clicked
  * @param props.fat make the button bigger
  * @param props.mode give the button a certain color
+ * @param props.nerdFontClass this overrides the label and shows a nerdfont icon instead
  * @author Nola Bellerose
  */
 export default function Button(props: ButtonProps) {
@@ -34,7 +36,8 @@ export default function Button(props: ButtonProps) {
     height,
     onClick,
     fat,
-    mode
+    mode,
+    nerdFontClass
   } = props
 
   const moddedStyle = { ...style}
@@ -46,6 +49,10 @@ export default function Button(props: ButtonProps) {
     style={moddedStyle ?? {}}
     onClick={() => { if (onClick && !disabled) onClick() }}
   >
-    <p className="ButtonLabel">{label}</p>
+    {
+      nerdFontClass
+        ? <i className={`ButtonLabel nf ${nerdFontClass}`}/>
+        : <p className="ButtonLabel">{label}</p>
+    }
   </div>
 }
