@@ -4,6 +4,7 @@ import { useState } from "react";
 import TextField from "./components/TextField";
 import Button from "./components/Button";
 import Checkbox from "./components/Checkbox";
+import RichTextField from "./components/RichTextField";
 
 export default function Home() {
   const [text, setText] = useState("")
@@ -75,6 +76,7 @@ export default function Home() {
             <label>Disabled : </label> <Checkbox checked onClick={setCheck} size={1} disabled/>
           </div>
         </div>
+        <RichTextField multiline label="RichTextField" width={30}></RichTextField>
       </div>
     </div>
   );
