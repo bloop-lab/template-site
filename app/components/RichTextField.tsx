@@ -32,6 +32,7 @@ interface TextFieldProps{
   height?: number
   mode?: "Default" | "Password"
   spellcheck?: boolean
+  autoFocus?: boolean
 }
 
 /**
@@ -57,14 +58,14 @@ export default function RichTextField(props: TextFieldProps) {
     placeholder,
     onInput,
     returnHTML,
-    multiline,
     label,
     className,
     style,
     width,
     height,
     mode,
-    spellcheck
+    spellcheck,
+    autoFocus
   } = props
 
   const appExtension = defineExtension({
@@ -74,9 +75,8 @@ export default function RichTextField(props: TextFieldProps) {
       ClipboardDOMImportExtension,
       EditorStateExtension,
       HistoryExtension,
-      // Let the documentation page keep focus when this example is embedded.
       configExtension(AutoFocusExtension, {
-        disabled: false,
+        disabled: !(autoFocus ?? true),
       }),
       TreeViewExtension,
     ],
