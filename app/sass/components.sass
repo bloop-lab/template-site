@@ -91,9 +91,13 @@
     font-weight: 600
 .Button.blended
   border: none
+  box-shadow: none
+  background-color: transparent
 .Button:hover
   transform: scale(105%)
   background-color: theme.$col-input-bg-hover
+.Button.blended:hover
+  background-color: theme.$col-input-bg-focus
 .Button.Green
   background-color: theme.$col-green
   border: variables.$border-rim-color-prefix rgba(theme.$col-green-light, 0.4)
