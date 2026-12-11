@@ -21,6 +21,7 @@ interface TextFieldProps{
 
 /**
  * Create a div that serves as a rich text field.
+ * @param props.disables whether to disable the textfield or not
  * @param props.value default value
  * @param props.onInput function to retrieve the value of the field
  * @param props.returnHTML whether or not the whole HTML should be returned in the onInput. Defaults to stripping the html.
@@ -29,8 +30,8 @@ interface TextFieldProps{
  * @param props.className className to pass to the wrapper
  * @param props.style styles to pass to the wrapper. Properties width and height are overriden. Use the respective properties to edit them.
  * @param props.width change the width of the input in rem. defaults to "fit-content"
- * @param props.height change the height of the input in rem. defaults to "fit-content"
- * @param props.mode set to "Password" to hide characters
+ * @param props.row how many rows to put in the textfield if multiline is active. default: 5
+ * @param props.type type of textfield to be recognized by the browser. Not compatible with multiline. default: text
  * @param props.spellcheck whether or not to enable spellcheck. default false.
  * @author Nola Bellerose
  */
