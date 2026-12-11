@@ -3,10 +3,24 @@
  */
 
 import { CSSProperties, useEffect, useRef } from "react"
+import {ClipboardDOMImportExtension} from '@lexical/clipboard';
+import {
+  AutoFocusExtension,
+  EditorStateExtension,
+  HMRExtension,
+} from '@lexical/extension';
+import {HistoryExtension} from '@lexical/history';
+import {ExtensionComponent} from '@lexical/react/ExtensionComponent';
+import {ContentEditable} from '@lexical/react/LexicalContentEditable';
+import {LexicalExtensionComposer} from '@lexical/react/LexicalExtensionComposer';
+import {TreeViewExtension} from '@lexical/react/TreeViewExtension';
+import {RichTextExtension} from '@lexical/rich-text';
+import {configExtension, defineExtension} from 'lexical';
 
 interface TextFieldProps{
   disabled?:boolean
   value?: string
+  placeholder?: string
   onInput?: (content: string) => void
   returnHTML?: boolean
   multiline?: boolean
@@ -22,6 +36,7 @@ interface TextFieldProps{
 /**
  * Create a div that serves as a rich text field.
  * @param props.value default value
+ * @param props.placeholder text to show when the value is empty
  * @param props.onInput function to retrieve the value of the field
  * @param props.returnHTML whether or not the whole HTML should be returned in the onInput. Defaults to stripping the html.
  * @param props.multiline by default, newlines are blocked. This unblocks them.
@@ -38,6 +53,7 @@ export default function RichTextField(props: TextFieldProps) {
   const {
     disabled,
     value,
+    placeholder,
     onInput,
     returnHTML,
     multiline,
@@ -49,6 +65,23 @@ export default function RichTextField(props: TextFieldProps) {
     mode,
     spellcheck
   } = props
+
+  const appExtension = defineExtension({
+    dependencies: [
+      configExtension(HMRExtension, {hot: null}),
+      RichTextExtension,
+      ClipboardDOMImportExtension,
+      EditorStateExtension,
+      HistoryExtension,
+      // Let the documentation page keep focus when this example is embedded.
+      configExtension(AutoFocusExtension, {
+        disabled: false,
+      }),
+      TreeViewExtension,
+    ],
+    name: '@lexical/examples/react-rich',
+    namespace: 'react-rich',
+  });
 
   const divRef = useRef<HTMLDivElement>(null);
   const lastEmittedRef = useRef<string | null>(null);
@@ -73,7 +106,24 @@ export default function RichTextField(props: TextFieldProps) {
     }
   }, [value, returnHTML]);
 
-  return <div
+  return <LexicalExtensionComposer extension={appExtension} contentEditable={null}>
+        <div className="editor-container">
+          <Toolbar />
+          <div className="editor-inner">
+            <ContentEditable
+              className="editor-input"
+              aria-label="Rich text editor"
+              aria-placeholder={placeholder}
+              placeholder={
+                <div className="editor-placeholder">{placeholder}</div>
+              }
+            />
+            <ExtensionComponent lexical:extension={TreeViewExtension} />
+          </div>
+        </div>
+      </LexicalExtensionComposer>
+    /*
+  <div
     className={`TextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
     style={{
       ...style,
@@ -107,4 +157,5 @@ export default function RichTextField(props: TextFieldProps) {
       }}
     />
   </div>
+  */
 }

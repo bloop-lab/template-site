@@ -9,6 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@lexical/clipboard": "^0.54.0",
+    "@lexical/extension": "^0.54.0",
+    "@lexical/history": "^0.54.0",
+    "@lexical/html": "^0.54.0",
+    "@lexical/react": "^0.54.0",
+    "@lexical/rich-text": "^0.54.0",
+    "lexical": "^0.54.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
