@@ -16,6 +16,7 @@ import {LexicalExtensionComposer} from '@lexical/react/LexicalExtensionComposer'
 import {TreeViewExtension} from '@lexical/react/TreeViewExtension';
 import {RichTextExtension} from '@lexical/rich-text';
 import {configExtension, defineExtension} from 'lexical';
+import RichTextToolbar from "./RichTextToolbar";
 
 interface TextFieldProps{
   disabled?:boolean
@@ -108,17 +109,17 @@ export default function RichTextField(props: TextFieldProps) {
 
   return <LexicalExtensionComposer extension={appExtension} contentEditable={null}>
         <div className="editor-container">
-          <Toolbar />
+          <RichTextToolbar />
           <div className="editor-inner">
             <ContentEditable
               className="editor-input"
               aria-label="Rich text editor"
-              aria-placeholder={placeholder}
+              aria-placeholder={placeholder ?? ""}
               placeholder={
                 <div className="editor-placeholder">{placeholder}</div>
               }
             />
-            <ExtensionComponent lexical:extension={TreeViewExtension} />
+            {/*<ExtensionComponent lexical:extension={TreeViewExtension} />*/}
           </div>
         </div>
       </LexicalExtensionComposer>

@@ -2,14 +2,13 @@ import { FORMAT_TEXT_COMMAND } from "lexical";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import Button from "./Button";
 
-export default function Toolbar() {
+export default function RichTextToolbar() {
   const [editor] = useLexicalComposerContext();
   return (
     <div className="RichTextToolbar">
-      <Button></Button>
-      <button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}>B</button>
-      <button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}>I</button>
-      <button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}>U</button>
+      <Button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")} nerdFontClass="nf-oct-bold"></Button>
+      <Button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")} nerdFontClass="nf-oct-italic"></Button>
+      <Button onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")} nerdFontClass="nf-fa-underline"></Button>
     </div>
   );
 }
