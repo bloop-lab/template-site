@@ -57,6 +57,9 @@
   display: none /* hides scroll bar for chrome and similar browsers */
 
 
+
+
+
 .Button
   background-color: theme.$col-input-bg
   padding: 0.5rem 0.5rem
@@ -108,3 +111,23 @@
 .Button.Orange
   background-color: theme.$col-orange
   border: variables.$border-rim-color-prefix rgba(theme.$col-orange-light, 0.4)
+
+
+
+
+.CheckboxWrapper
+  display: inline-block
+  box-shadow: variables.$shadow-fg
+  border: variables.$border-rim
+  border-radius: variables.$border-radius
+  background-color: theme.$col-bg-hard
+  padding: 0.2rem
+  cursor: pointer
+.Checkbox
+  height: 100%
+  width: 100%
+  display: flex
+  align-items: center
+  justify-content: center
+.CheckboxCheck
+  border-radius: inherit

@@ -7,6 +7,7 @@ import Checkbox from "./components/Checkbox";
 
 export default function Home() {
   const [text, setText] = useState("")
+  const [check, setCheck] = useState(false)
 
   return (
     <div>
@@ -51,7 +52,27 @@ export default function Home() {
           <Button label="Purple button" width={20} mode="Purple" />
           <Button label="Orange button" width={20} mode="Orange" />
           <Button label="Aqua button" width={20} mode="Aqua" />
-          <Checkbox />
+          <p>Checkbox state: { check ? "Checked" : "Unchecked"}</p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gridRowGap: "0.2rem"
+            }}
+          >
+            <style>{`
+              label{
+                grid-column: 1
+              }
+              .CheckBox{
+                grix-column: 2
+              }
+              `}</style>
+            <label>Checkbox : </label> <Checkbox checked={check} onClick={setCheck} size={1} />
+            <label>Checked : </label> <Checkbox checked onClick={setCheck} size={1} />
+            <label>Cross : </label> <Checkbox checked onClick={setCheck} size={1} type="cross" />
+            <label>Dot : </label> <Checkbox checked onClick={setCheck} size={1} type="dot"/>
+          </div>
         </div>
       </div>
     </div>

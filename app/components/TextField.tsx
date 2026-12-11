@@ -73,17 +73,25 @@ export default function TextField(props: TextFieldProps) {
     }
   }, [value, returnHTML]);
 
-  const moddedStyle = {...style}
-  moddedStyle.width = width ? width +"rem" : "fit-content"
-  moddedStyle.height = height ? height + "rem" : "fit-content"
-  if (mode === "Password") moddedStyle.fontFamily = "Password"
-
-  return <div className={`TextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`} style={moddedStyle ?? {}} >
+  return <div
+    className={`TextFieldWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
+    style={{
+      ...style,
+      width: width ? width +"rem" : "fit-content",
+      height: height ? height + "rem" : "fit-content",
+      fontFamily: mode === "Password"? "Password" : "inherit"
+    }}
+  >
     {label ? <p className="TextFieldLabel">{ label }</p> : ""}
-    <div contentEditable={ !(disabled ?? false)}
+    <div contentEditable={!(disabled ?? false)}
+      ref={divRef}
       spellCheck={spellcheck ?? false}
       onInput={(e) => {
-        if (onInput) onInput(returnHTML ? e.currentTarget.innerHTML : e.currentTarget.innerText)
+        const content = returnHTML
+          ? e.currentTarget.innerHTML
+          : e.currentTarget.innerText
+        lastEmittedRef.current = content
+        onInput?.(content)
       }}
       onBeforeInput={(e) => {
         //block the \n if input is not multiline.
