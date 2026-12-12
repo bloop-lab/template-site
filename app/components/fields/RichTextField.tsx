@@ -16,7 +16,7 @@ import {LexicalExtensionComposer} from '@lexical/react/LexicalExtensionComposer'
 import {TreeViewExtension} from '@lexical/react/TreeViewExtension';
 import {RichTextExtension} from '@lexical/rich-text';
 import {configExtension, defineExtension} from 'lexical';
-import RichTextToolbar from "./RichTextToolbar";
+import RichTextToolbar from "../RichTextToolbar";
 
 interface TextFieldProps{
   disabled?:boolean

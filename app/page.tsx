@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import TextField from "./components/TextField";
+import TextField from "./components/fields/TextField";
 import Button from "./components/Button";
 import Checkbox from "./components/Checkbox";
-import RichTextField from "./components/RichTextField";
+import RichTextField from "./components/fields/RichTextField";
 
 export default function Home() {
   const [text, setText] = useState("")
