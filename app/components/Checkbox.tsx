@@ -48,7 +48,7 @@ export default function Checkbox(props: CheckboxProps) {
       height: (size ?? 1) + "rem"
     }}
     className={`CheckboxWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
-    onClick={(e) => {
+    onClick={(e) =>{
       if (disabled) return;
       const state = (e.currentTarget.querySelector(".CheckboxCheck") as HTMLElement).style.visibility === "visible" ? true : false
       const flippedState = !state
