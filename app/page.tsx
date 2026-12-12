@@ -12,6 +12,7 @@ export default function Home() {
 
   return (
     <div>
+      <h1 style={{textAlign:"center"}}>Component template by Nola</h1>
       <div style={{
         display: "flex",
       }}>
@@ -23,6 +24,7 @@ export default function Home() {
           <TextField label="Password Field" width={20} type="password" />
           <TextField label="Disabled Field" width={20} disabled />
           <TextField multiline label="multiline TextField" width={20} />
+          <RichTextField multiline label="RichTextField" width={20} />
           <Button label="Small Button" width={20} />
           <Button label="Disabled Button" width={20} disabled />
           <Button label="Blended Button" width={20} blendMode="no-bg" />
@@ -41,10 +43,6 @@ export default function Home() {
               <li>ul3</li>
             </ul>
           </div>
-          <h1>Some Article Title</h1>
-          <h2>Some Chapter Header</h2>
-          <h3>Some subtitle</h3>
-          <p>Some article text askldhljyawdhalkwhd ljawh ldahld jkhawlk dwh <br/>ljwah dlhwjhad lwhwhlja hwljdaw</p>
         </div>
         <div>
           <Button label="Confirm" width={20} mode="Green" />
@@ -71,16 +69,19 @@ export default function Home() {
               }
               `}</style>
             <label>Checkbox : </label> <Checkbox checked={check} onClick={setCheck} size={1} />
-            <label>Checked : </label> <Checkbox checked onClick={setCheck} size={1} />
-            <label>Cross : </label> <Checkbox checked onClick={setCheck} size={1} type="cross" />
-            <label>Dot : </label> <Checkbox checked onClick={setCheck} size={1} type="dot" />
-            <label>Disabled : </label> <Checkbox checked onClick={setCheck} size={1} disabled/>
+            <label>Checked : </label> <Checkbox checked size={1} />
+            <label>Cross : </label> <Checkbox checked size={1} type="cross" />
+            <label>Dot : </label> <Checkbox checked size={1} type="dot" />
+            <label>Disabled : </label> <Checkbox checked size={1} disabled/>
           </div>
         </div>
         <div style={{
           margin:"0rem 2rem"
         }}>
-          <RichTextField multiline label="RichTextField" width={30} />
+          <h1>Some Article Title</h1>
+          <h2>Some Chapter Header</h2>
+          <h3>Some subtitle</h3>
+          <p>Some article text askldhljyawdhalkwhd ljawh ldahld jkhawlk dwh <br/>ljwah dlhwjhad lwhwhlja hwljdaw</p>
         </div>
       </div>
     </div>

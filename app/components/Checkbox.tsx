@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useRef } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 
 interface CheckboxProps{
   disabled?: boolean
@@ -39,15 +39,7 @@ export default function Checkbox(props: CheckboxProps) {
   const eRef = useRef<HTMLDivElement>(null)
   const lastEmittedRef = useRef<boolean>(checked);
 
-  useEffect(() => {
-    const el = eRef.current
-    if (!el) return
-
-    const current = eRef.current?.style.visibility === "visible"
-    if (current !== checked) {
-      el.style.visibility = checked ? "visible" : "hidden"
-    }
-  }, [checked])
+  const [internalChecked, setInternalChecked] = useState(checked ?? false);
 
   return <div
     style={{
@@ -57,10 +49,15 @@ export default function Checkbox(props: CheckboxProps) {
     }}
     className={`CheckboxWrapper ${className ?? ""} ${disabled ? "disabled" : ""}`}
     onClick={(e) => {
+      if (disabled) return;
       const state = (e.currentTarget.querySelector(".CheckboxCheck") as HTMLElement).style.visibility === "visible" ? true : false
       const flippedState = !state
       lastEmittedRef.current = flippedState
       if (onClick) onClick(flippedState)
+
+      const nextState = !internalChecked;
+      setInternalChecked(nextState);
+      onClick?.(nextState);
     }}
   >
     <div className={`Checkbox`}>
@@ -68,7 +65,7 @@ export default function Checkbox(props: CheckboxProps) {
         ref={eRef}
         className={`CheckboxCheck nf ${icon}`}
         style={{
-          visibility: checked ? "visible" : "hidden"
+          visibility: internalChecked ? "visible" : "hidden"
         }}
       />
     </div>
