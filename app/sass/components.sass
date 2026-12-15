@@ -25,6 +25,7 @@
   height: fit-content
   margin: 0
   margin-left: -0.3rem
+  user-select: none
 .TextField
   grid-area: 1 / 1
   padding: 0.3rem 0.4rem
@@ -80,6 +81,7 @@
     margin: 0
     padding: 0
     width: fit-content
+    user-select: none
 .Button.disabled
   box-shadow: 0 0 0
   opacity: variables.$disabled-opacity
@@ -192,3 +194,63 @@
   margin: 0 0.3rem
 .RichTextFieldInput
   grid-area: 1/1
+
+
+
+
+.ScrollSelectorShell
+  display: inline-flex
+  height: 1rem
+  width: fit-content
+  overflow: visible
+.ScrollSelectorShell.up-down
+  align-items: center
+.ScrollSelectorShell.up
+  align-items: flex-end
+.ScrollSelectorShell.down
+  align-items: flex-start
+.ScrollSelectorContainer
+  height: 1.5rem
+  background-color: theme.$col-bg-hard
+  display: grid
+  width: fit-content
+  height: fit-content
+  border-radius: variables.$border-radius
+  border: variables.$border-rim
+  box-shadow: variables.$shadow-nested
+.ScrollSelectorContainer.disabled
+  pointer-events: none
+  opacity: 0.8
+  box-shadow: variables.$shadow-fg
+.ScrollSelectorSelector
+  grid-area: 1 / 1
+  overflow-y: scroll
+  -ms-overflow-style: none /* ie and edge */
+  scrollbar-width: none /*firefox*/
+  width: fit-content
+  padding: 1rem 0
+  height: 1.5rem
+  // background-color: theme.$col-bg-hard
+  transition: padding
+  transition-duration: 250ms
+  scroll-snap-type: y mandatory
+.ScrollSelectorSelector::-webkit-scrollbar
+  display: none /* hides scroll bar for chrome and similar browsers */
+.ScrollSelectorSelector:hover
+  padding: 3rem 0
+.ScrollSelectorIndicator
+  grid-area: 1 / 1
+  // background-color: rgba(theme.$col-bg-focus, 0.5)
+  height: 1.5rem
+  pointer-events: none
+  align-self: center
+  backdrop-filter: brightness(130%)
+.ScrollSelectorOption
+  padding: 0 1rem
+  text-align: center
+  // background-color: theme.$col-bg-hard
+  margin: 0
+  scroll-snap-align: center
+  user-select: none
+.ScrollSelectorOption.selected
+  background-color: theme.$col-bg-focus

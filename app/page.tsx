@@ -5,10 +5,16 @@ import TextField from "./components/fields/TextField";
 import Button from "./components/Button";
 import Checkbox from "./components/Checkbox";
 import RichTextField from "./components/fields/RichTextField";
+import NumberScrollSelectorField from "./components/fields/NumberScrollSelectorField";
+import { ScrollSelectorField } from "./components/fields/ScrollSelectorField";
+import MonthField from "./components/fields/MonthField";
+import DayField from "./components/fields/DayField";
 
 export default function Home() {
   const [text, setText] = useState("")
   const [check, setCheck] = useState(false)
+  const [numScroll, setNumScroll] = useState(0)
+  const [stringScroll, setStringScroll] = useState("Apple")
 
   return (
     <div>
@@ -74,6 +80,18 @@ export default function Home() {
             <label>Dot : </label> <Checkbox checked size={1} type="dot" />
             <label>Disabled : </label> <Checkbox checked size={1} disabled/>
           </div>
+          <br />
+          <label htmlFor="">Number value: {numScroll} | String value: { stringScroll }</label>
+          <br /> <br />
+          <NumberScrollSelectorField defaultValue={numScroll} onChange={setNumScroll} />
+          <ScrollSelectorField options={[
+            "Apple",
+            "Pear",
+            "Banana",
+            "Peach"
+          ]} onChange={setStringScroll} defaultValue={stringScroll} />
+          <MonthField />
+          <DayField />
         </div>
         <div style={{
           margin:"0rem 2rem"
