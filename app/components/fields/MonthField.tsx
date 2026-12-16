@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { ScrollSelectorField } from "./ScrollSelectorField";
 
 interface MonthFieldProps {
@@ -17,7 +18,7 @@ const months = [
   },
   {
     index: 2,
-    name: "Febuary",
+    name: "February",
     zeroIndex: 1
   },
   {
@@ -68,26 +69,33 @@ const months = [
   {
     index: 12,
     name: "December",
-    zeroIndex: 13
+    zeroIndex: 11
   }
 ]
+const subscribe = () => () => { };
+const getClientMonth = () => new Date().getMonth();
+const getServerMonth = () => null;
 export default function MonthField(
   {
     disabled = false,
-    defaultValue = months.filter(m => m.index === 1)[0].name,
+    defaultValue,
     onChange = () => { },
     className = "",
     stretch = "up-down",
     mode = "name"
   }:MonthFieldProps
 ) {
-  if (typeof defaultValue === "number") defaultValue = months.filter(m => mode === "zero-index" ? (m.zeroIndex === defaultValue) : (m.index === defaultValue))[0].name
+  const monthZero = useSyncExternalStore(subscribe, getClientMonth, getServerMonth)
+  const computedDefault =
+    defaultValue !== undefined ? (mode === "name" ? defaultValue : (mode === "number" ? months.find(m=>m.index === defaultValue)?.name : months.find(m=>m.zeroIndex === defaultValue)?.name)) : months.find(m => m.zeroIndex === (monthZero??0))?.name
+
 
   return <ScrollSelectorField
     disabled={disabled}
-    defaultValue={defaultValue}
+    defaultValue={computedDefault as string}
+    key={monthZero}
     onChange={(v) => {
-      const month = months.filter(m => m.name === v)[0]
+      const month = months.find(m => m.name === v) ?? {name:"Error", index: -1, zeroIndex:-1}
       onChange(mode === "name" ? month.name : (mode === "number" ? month.index : month.zeroIndex))
     }}
     className={className}

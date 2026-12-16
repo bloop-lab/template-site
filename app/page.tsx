@@ -9,6 +9,7 @@ import NumberScrollSelectorField from "./components/fields/NumberScrollSelectorF
 import { ScrollSelectorField } from "./components/fields/ScrollSelectorField";
 import MonthField from "./components/fields/MonthField";
 import DayField from "./components/fields/DayField";
+import YearField from "./components/fields/YearField";
 
 export default function Home() {
   const [text, setText] = useState("")
@@ -92,6 +93,7 @@ export default function Home() {
           ]} onChange={setStringScroll} defaultValue={stringScroll} />
           <MonthField />
           <DayField />
+          <YearField />
         </div>
         <div style={{
           margin:"0rem 2rem"
