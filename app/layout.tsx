@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Noto_Sans, Noto_Sans_Mono } from "next/font/google";
 import "@/app/sass/globals.sass";
+import Link from "next/link";
+import { HBox } from "./components/Box";
+import { VDivider } from "./components/Divider";
 
 const notoSans = Noto_Sans({
   variable: "--font-noto-sans",
@@ -23,7 +26,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`h-full antialiased ${notoMono.variable} ${notoSans.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <HBox id="Header" position="space-between">
+          <i className="nf nf-md-circle_double" />
+          <HBox id="header-options" spacing={1}>
+            <Link href="/About">About</Link>
+            <VDivider />
+            <Link href="/Contact">Contact Us</Link>
+          </HBox>
+
+        </HBox>
+        {children}
+      </body>
     </html>
   );
 }
