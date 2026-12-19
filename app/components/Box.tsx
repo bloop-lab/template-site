@@ -1,11 +1,13 @@
 type BoxProps = React.ComponentPropsWithoutRef<"div"> & {
-  position?: "space-around" | "space-between" | "space-evenly" | "center" | "flex-start" | "flex-end"
+  justify?: "space-around" | "space-between" | "space-evenly" | "center" | "flex-start" | "flex-end"
   spacing?: number
+  align?: "flex-start" | "flex-end" | "space-around" | "space-between" | "space-evenly" | "center" | "flex-start" | "flex-end"
 }
 
 export function VBox({
   style = {},
-  position = "flex-start",
+  justify = "flex-start",
+  align = "center",
   spacing = 0,
   ...props
 }:BoxProps) {
@@ -14,8 +16,8 @@ export function VBox({
       ...style,
       display: "flex",
       flexDirection: "column",
-      alignItems: "center",
-      justifyContent: position,
+      alignItems: align,
+      justifyContent: justify,
       gap:spacing+"rem"
     }}
     {...props}
@@ -24,7 +26,8 @@ export function VBox({
 
 export function HBox({
   style = {},
-  position = "flex-start",
+  justify = "flex-start",
+  align = "center",
   spacing = 0,
   ...props
 }:BoxProps) {
@@ -33,8 +36,8 @@ export function HBox({
       ...style,
       display: "flex",
       flexDirection: "row",
-      alignItems: "center",
-      justifyContent: position,
+      alignItems: align,
+      justifyContent: justify,
       gap:spacing+"rem"
     }}
     {...props}

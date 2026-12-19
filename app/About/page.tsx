@@ -1,3 +1,6 @@
 export default function About() {
-  return <></>
+  return <>
+    <h2>Title</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad, facere magnam. A cupiditate, modi quo, nihil ratione perspiciatis explicabo saepe dolorum tempora nam unde iste voluptatibus distinctio nesciunt quisquam adipisci aspernatur iusto tempore delectus sed repellat non? Deleniti quam doloribus animi possimus earum facere doloremque veritatis. Obcaecati, delectus. Architecto cumque voluptate saepe quo dolorem quam, molestiae sint, repellendus sequi suscipit officia consequuntur dicta rerum ut. Obcaecati sed, eos quaerat minima qui iure repellat odio aut explicabo harum repudiandae! Delectus ex voluptatum excepturi doloribus iusto. Reprehenderit optio laudantium libero amet, atque iure consequuntur reiciendis perferendis ratione porro voluptatem tenetur exercitationem incidunt, vitae eos mollitia! Explicabo earum et nisi natus cumque quis aut alias odit, iste dolore, aperiam minus! Dignissimos dolorum tempora modi voluptatem sint deleniti quaerat asperiores, accusamus, ab eos quam neque blanditiis repellendus? Similique molestias doloribus omnis, quas perspiciatis nulla! Sunt fugiat eius nulla a corrupti optio rem dignissimos architecto.</p>
+  </>
 }

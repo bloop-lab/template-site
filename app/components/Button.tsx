@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 
-interface ButtonProps{
+export interface ButtonProps{
   disabled?:boolean
   label?: string
   className?: string

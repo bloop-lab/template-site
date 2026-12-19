@@ -19,19 +19,21 @@
   outline: none
 
 body
-  background: theme.$col-bg
+  background: theme.$col-bg-hard
   color: theme.$col-fg
   font-family: Arial, Helvetica, sans-serif
   margin: 0
 h1
   color: theme.$col-accent
   letter-spacing: 0.2rem
-  padding: 1rem 0.5rem
+  padding: 1rem 3rem
   border-bottom: variables.$border-normal
 h2
   color: theme.$col-accent-light
 h3
   color: theme.$col-gray
+a
+  color: theme.$col-accent-light
 ::selection
   background-color: theme.$col-bg-soft
 
@@ -39,19 +41,53 @@ h3
 /* ###################### */
 /* ### Document parts ### */
 /* ###################### */
+#Article
+  background-color: theme.$col-bg
+  padding: 5rem 10rem
+  min-height: 100vh
+  overflow-y: scroll
 #Header
   display: flex
   justify-content: space-between
-  background-color: theme.$col-bg-soft
-  padding: 0.4rem 1rem 0.4rem 0.4rem
-  i
+  background-color: theme.$col-bg-hard
+  padding: 0.4rem 1rem
+  border-bottom: variables.$border-rim
+  position: fixed
+  top: 0
+  width: 100vw
+  box-sizing: border-box
+  box-shadow: variables.$shadow-fg
+  z-index: 2
+  *.nf
     font-size: 1.5rem
+    text-decoration: none
+    color: theme.$col-fg
   #header-options
     justify-self: flex-end
-
+.Footer
+  background-color: theme.$col-bg-hard
+  padding: 1.7rem 2rem
 .Divider
   background-color: theme.$col-gray
-
+#Aside
+  width: 25rem
+  height: 100vw
+  position: fixed
+  border: variables.$border-rim
+  top: 0
+  left: 0
+  background-color: theme.$col-bg-soft
+  z-index: 1
+  transform: translateX(-100%)
+  transition: transform
+  transition-duration: 250ms
+#Aside.show
+  transform: translateX(0%)
+.Panel
+  background-color: theme.$col-bg-hard
+  border: variables.$border-slight
+  border-radius: variables.$border-radius
+  padding: 1rem 0.5rem
 
 
 

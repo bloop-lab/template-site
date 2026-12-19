@@ -79,9 +79,10 @@
   p
     pointer-events: none
     margin: 0
-    padding: 0
     width: fit-content
     user-select: none
+  i
+    padding: 0.2rem 0.2rem
 .Button.disabled
   box-shadow: 0 0 0
   opacity: variables.$disabled-opacity
@@ -96,7 +97,7 @@
 .Button.no-shadow, .Button.no-border, .Button.theme-bg, .Button.no-bg
   box-shadow: none
 .Button.no-border, .Button.theme-bg, .Button.no-bg
-  border: none
+  border: 0.1 solid transparent
 .Button.theme-bg
   background-color: theme.$col-bg
 .Button.no-bg
@@ -106,6 +107,11 @@
   background-color: theme.$col-input-bg-hover
 .Button.theme-bg:hover, .Button.no-bg:hover
   background-color: theme.$col-input-bg-focus
+.Button.activated
+  background-color: theme.$col-bg-focus
+  border: variables.$border-rim
+.Button.activated:hover
+  background-color: theme.$col-bg-focus
 .Button.Green
   background-color: theme.$col-green
   border: variables.$border-rim-color-prefix rgba(theme.$col-green-light, 0.4)
