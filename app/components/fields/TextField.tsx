@@ -67,11 +67,7 @@ export default function TextField(props: TextFieldProps) {
 
     const current = returnHTML ? el.innerHTML : el.innerText
     if (current !== value && value != null) {
-      if (!returnHTML) {
-        el.innerText = value;
-      } else {
-        el.innerHTML = value;
-      }
+      el.value = value
     }
   }, [value, returnHTML]);
 
@@ -91,11 +87,7 @@ export default function TextField(props: TextFieldProps) {
         rows={multiline ? (rows ?? 5) : 1}
         spellCheck={spellcheck ?? false}
         onInput={(e) => {
-          const content = returnHTML
-            ? e.currentTarget.innerHTML
-            : e.currentTarget.innerText
-          lastEmittedRef.current = content
-          onInput?.(content)
+          onInput?.(e.currentTarget.value)
         }}
         onBeforeInput={(e) => {
           //block the \n if input is not multiline.
@@ -112,11 +104,7 @@ export default function TextField(props: TextFieldProps) {
           type={type ?? "text"}
         spellCheck={spellcheck ?? false}
         onInput={(e) => {
-          const content = returnHTML
-            ? e.currentTarget.innerHTML
-            : e.currentTarget.innerText
-          lastEmittedRef.current = content
-          onInput?.(content)
+          onInput?.(e.currentTarget.value)
         }}
         onBeforeInput={(e) => {
           //block the \n if input is not multiline.
