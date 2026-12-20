@@ -24,6 +24,8 @@ export default function Header() {
           nerdFontClass="nf-md-menu" blendMode="no-bg"/>
       </HBox>
       <HBox id="header-options" spacing={1}>
+        <Link href="/Shop">Shop</Link>
+        <VDivider />
         <Link href="/About">About</Link>
         <VDivider />
         <Link href="/Contact">Contact Us</Link>
