@@ -8,6 +8,7 @@ import { products } from "../ExampleValues";
 
 export default function Shop() {
   const [search, setSearch] = useState("")
+  const [tag, setTag] = useState("none")
 
   //filters
   //tags
@@ -15,16 +16,17 @@ export default function Shop() {
   const tags = ["none", ...tagsWithDupes.filter((t, i) => tagsWithDupes.indexOf(t) === i)]
 
   //products
-  const filteredProducts = search == "" ? products : products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
-  const sortedProducts = filteredProducts.sort((a,b)=> a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase()))
+  let filteredProducts = products
+  if (search !== "") filteredProducts = filteredProducts.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
+  if (tag !== "none") filteredProducts = filteredProducts.filter(p => p.tags.includes(tag))
+  const sortedProducts = filteredProducts.sort((a, b) => a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase()))
 
   return <>
-    <p>Text: { search}</p>
     <HBox className="filter-options" spacing={3}>
       <TextField label="Search" width={30} value={search} onInput={setSearch} />
       <HBox spacing={1}>
         <label>Tag:</label>
-        <ScrollSelectorField options={tags} defaultValue="none"/>
+        <ScrollSelectorField options={tags} defaultValue={tag} onChange={setTag} />
       </HBox>
     </HBox>
     <div id="product-list" style={{
@@ -32,7 +34,7 @@ export default function Shop() {
       gap: "3rem",
       justifyContent: "space-around"
     }}>
-      {sortedProducts.map((p, i) => <Card href={`/Products/${i}`} key={i} name={p.name} description={p.shortDescription} image={p.imgPath} price={p.price} tags={p.tags} />)}
+      {sortedProducts.map((p, i) => <Card href={`/Shop/${p.id}`} key={i} name={p.name} description={p.shortDescription} image={p.imgPath} price={p.price} tags={p.tags} />)}
     </div>
   </>
 }

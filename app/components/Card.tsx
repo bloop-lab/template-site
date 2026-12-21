@@ -20,7 +20,7 @@ export default function Card({
 }:CardProps) {
   return <Link href={href} style={{textDecoration:"none"}}>
     <VBox className="Card" align="flex-start">
-      <div className="CardImage" style={{backgroundImage:`URL("${image}")`}} />
+      <div className="CardImage product-image" style={{backgroundImage:`URL("${image}")`}} />
       <VBox className="CardInfo" align="flex-start" style={{width:"90%"}}>
         <p className="CardName bolder">{name}</p>
         <p className="CardDescription">{description}</p>

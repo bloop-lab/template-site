@@ -3,6 +3,7 @@ interface Spec {
   description: string
 }
 interface Product{
+  id: number
   name: string
   shortDescription: string
   description: string
@@ -14,6 +15,7 @@ interface Product{
 
 export const products : Product[] = [
   {
+    id:1,
     name: "Tav",
     shortDescription: "The player character of the game.",
     description: "A creature of many faces. One can choose to be a drow, a human, an elf, or even an orc. Tav is whatever the player chooses them to be. An eager bard, whishing to tell tales of grandeur, or a paladin on a crusade.",
@@ -36,6 +38,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:2,
     name: "Shadowheart",
     shortDescription: "Chosen vessel of the shadow queen.",
     description: "Shadowheart (born Jenevelle Hallowleaf) is an Origin character and a recruitable companion who can be romanced by characters of any gender. She is a high half-elf and a Trickery Domain Cleric with the Acolyte background. Shadowheart can be first found on the Nautiloid during the prologue where she serves as a temporary companion, and can be properly recruited at various points in Act One.",
@@ -58,6 +61,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:3,
     name: "Lae'zel",
     shortDescription: "Warrior from the astral plane.",
     description: "Lae'zel of Crèche K'liir is an Origin Character and a recruitable Companion who can be romanced by characters of any gender. She is a Githyanki Fighter with the Soldier background. Unless played as an origin character, Lae'zel is first encountered on the Nautiloid during the prologue, where she serves as a temporary companion, and can be properly recruited on the Roadside Cliffs in Act One.",
@@ -80,6 +84,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:4,
     name: "Gale",
     shortDescription: "Learned mage from Waterdeep.",
     description: "Gale Dekarios is an Origin Character and recruitable Companion who can be romanced by characters of any gender. He is a human wizard with the Sage background. Gale starts the game at the Roadside Cliffs waypoint during Act One. ",
@@ -102,6 +107,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:5,
     name: "Astarion",
     shortDescription: "Escaped vampire spawn from Baldur's Gate.",
     description: "Astarion Ancunín is an Origin character and recruitable companion who can be romanced by characters of any gender. He is a high elven rogue with the Charlatan background.[1] Astarion can be first found west of the Nautiloid Wreck during Act One. ",
@@ -124,6 +130,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:6,
     name: "Karlach",
     shortDescription: "Fighter in the blood war.",
     description: "Karlach Cliffgate is an Origin Character and a recruitable Companion who can be romanced by characters of any gender. She is a Zariel Tiefling[2] and a Barbarian with the Outlander background. Karlach is on the Risen Road during Act One. ",
@@ -146,6 +153,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:7,
     name: "Minthara",
     shortDescription: "Fierce paladin of Lolth.",
     description: "Nightwarden Minthara Baenre is a recruitable Companion who can be romanced by characters of any gender. She is a Lolth-Sworn Drow[3] and an Oath of Vengeance Paladin with the Noble background.",
@@ -168,6 +176,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:8,
     name: "Boyd Stevens",
     shortDescription: "Sheriff of Fromville.",
     description: `While a veteran of the Iraq War, Boyd's military background was logistics, not combat. His specialty was being deployed to remote, hostile areas, and then arranging for supplies and facilities. As such, he is excellent at de-escalation and diplomacy. `,
@@ -186,6 +195,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:9,
     name: "Tabitha Matthews",
     shortDescription: "Wife of Jim, Mother of Ethan and Julie.",
     description: `Tabitha Matthews is the wife of Jim and mother to Julie and Ethan. Along with the rest of her family, she becomes trapped in the mysterious Town. She is determined to keep her family safe, and to figure out a way to escape.`,
@@ -204,6 +214,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:10,
     name: "Jim Matthews",
     shortDescription: "Husband of Tabitha, Mother of Ethan and Julie.",
     description: `Jim Matthews is the husband of Tabitha, and father to Julie and Ethan. A former amusement park engineer, he and his family get trapped in the Town. Jim is fiercely protective of his family, losing his logic only when they are involved, and determined find a way to escape. `,
@@ -222,6 +233,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:11,
     name: "Victor Kavanaugh",
     shortDescription: "The oldest survivor of Fromville.",
     description: `Victor Kavanaugh is a peculiar resident of Colony House. Having been trapped in the Township since he was a young boy (and spending much of that time alone), he is the longest-surviving person in the Township. He has managed to evade death for over half a century and the Town is now the only home he knows. `,
@@ -240,6 +252,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:12,
     name: "Freddy Fazbear",
     shortDescription: "Singer of the group.",
     description: `Freddy Fazbear is the titular main antagonist of Five Nights at Freddy's, who acts as the lead mascot and namesake of Freddy Fazbear's Pizza, as well as the company that owns it- Fazbear Entertainment, Inc. While acting as the beloved mascot during the day, the possessed animatronic hunts down any adult in the establishment at night. `,
@@ -262,6 +275,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:13,
     name: "Bonnie",
     shortDescription: "Guitarist of the group.",
     description: `Bonnie is the secondary antagonist of Five Nights at Freddy's. Like his fellow animatronics Freddy Fazbear, Chica (and formerly Foxy), Bonnie is a friendly child entertainer during the day housed at Freddy Fazbear's Pizza, but stuffs any human he sees during the night into a suit. `,
@@ -284,6 +298,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:14,
     name: "Chica",
     shortDescription: "Backup singer of the group.",
     description: `Chica is a yellow chicken animatronic with light purple or violet eyes. Chica has a white bib with multi-color confetti hanging around her neck that reads, "Let's Eat". Chica has orange feet, each with a pair of clawlike, white-tipped toes. In her left hand, she holds a cupcake named Mr. Cupcake on a plate. `,
@@ -306,6 +321,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:15,
     name: "Foxy",
     shortDescription: "A pirate! Yar har!",
     description: `Foxy the pirate is a maroonish color, and he wears an eyepatch on his face and a hook on his right arm. Foxy has a little bit of his feet and leg endoskeleton showing as well as his torso he also has pale shorts. `,
@@ -328,6 +344,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:16,
     name: "Freddy Fazbear's Pizza",
     shortDescription: "Location of the fnaf 1 game.",
     description: `The primary mascot and figurehead of Freddy Fazbear's Pizza is Freddy Fazbear himself, accompanied by his bandmates, namely Bonnie and Chica, both of whom are normally stationed on the Show Stage on either side of their leader. There is also a secondary character named Foxy, who remained decommissioned behind his curtain in Pirate Cove for most of the pizzeria's operation years. These characters would make up "Freddy and the Fazbear Band"[1] they'd perform and entertain children during the day, back when the restaurant was open. `,
@@ -346,6 +363,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:17,
     name: "Freddy Fazbear's Pizza",
     shortDescription: "Location of the fnaf 2 game.",
     description: `Five Nights at Freddy's 2 is set in a separated "improved" version of Freddy Fazbear's Pizza, which is a larger establishment that existed before the events of the first game took place. As mentioned in a newspaper after beating Night 6, the restaurant would soon be shut down, presumably due to more incidents taking place there. However, the possibility of a reopening is mentioned, albeit with a lower budget and using the Classic Animatronics. This may explain why the restaurant in the first game has limited power, a smaller location, and four active animatronics instead of six. `,
@@ -364,6 +382,7 @@ export const products : Product[] = [
     ]
   },
   {
+    id:18,
     name: "Fromville",
     shortDescription: "The cursed town in which the characters are trapped in.",
     description: `The Township is a mysterious area in what appears to be in the Middle of United States of America that traps all those who enter it. It is home to the terrifying Creatures that emerge at night and hunt any human caught outside after dark, as well as countless other supernatural threats and horrors that endanger the inhabitants on a near daily basis. `,
