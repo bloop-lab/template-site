@@ -1,3 +1,5 @@
+"use client"
+
 type BoxProps = React.ComponentPropsWithoutRef<"div"> & {
   justify?: "space-around" | "space-between" | "space-evenly" | "center" | "flex-start" | "flex-end"
   spacing?: number
