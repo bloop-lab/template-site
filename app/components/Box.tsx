@@ -13,7 +13,7 @@ export function VBox({
   spacing = 0,
   ...props
 }:BoxProps) {
-  return <div className=".VBox"
+  return <div className="VBox"
     style={{
       ...style,
       display: "flex",
@@ -33,7 +33,7 @@ export function HBox({
   spacing = 0,
   ...props
 }:BoxProps) {
-  return <div className=".HBox"
+  return <div className="HBox"
     style={{
       ...style,
       display: "flex",
