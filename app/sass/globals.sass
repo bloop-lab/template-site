@@ -108,8 +108,18 @@ a
   background-size: cover
   background-position: center
 .product-details-image
-  width: 30rem
+  min-width: 30rem
   height: 40rem
+  border-radius: variables.$border-radius
+  box-shadow: variables.$shadow-fg
+  border: variables.$border-slight
+.similar-product-list
+  overflow-x: scroll
+  overflow-y:visible
+  max-width: 100%
+  height: fit-content
+  padding: 1rem
+  margin-top: -4rem
 
 /* ############# */
 /* ### Utils ### */
@@ -126,3 +136,6 @@ a
   font-style: italic
 .strikethrough
   text-decoration: line-through
+.subtext
+  font-size: 0.7rem
+  color: theme.$col-gray
