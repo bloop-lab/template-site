@@ -46,7 +46,7 @@ export function HBox({
   />
 }
 
-export function Spacer({ style, ...props}){
+export function Spacer({ style = {}, ...props}){
   return <div className="Spacer"
     style={{
       ...style,
