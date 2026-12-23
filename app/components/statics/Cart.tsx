@@ -21,8 +21,9 @@ export default function Cart() {
     <div style={{gridArea:"1 / 1"}} className="dark-bg" onClick={() => { console.log("closing cart:", cart.showCart); dispatch({ type: "Hide Cart" }) }} />
       <VBox className="Cart Panel fg" style={{gridArea:"1 / 1"}}>
         <h2>Your cart</h2>
-        <VBox>
-          { cart.items.map(i => <Item key={i.product.id} item={i} />)}
+        <VBox className="CartItems">
+          {cart.items.map(i => <Item key={i.product.id} item={i} />)}
+          {cart.items.length === 0 ? <h3 style={{placeSelf:"center"}}>You have nothing in your cart.</h3> : <></>}
         </VBox>
       </VBox>
   </div>

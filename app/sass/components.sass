@@ -271,20 +271,23 @@
   overflow: hidden
   transition: transform border
   transition-duration: 250ms
-  *
+  p
     pointer-events: none
 .Card:hover
   transform: scale(105%)
-  cursor: pointer
   border: variables.$border-slight
 .CardImage
+  cursor: pointer
   width: 100%
   height: 25rem
 .CardInfo
   padding: 0rem 1rem
+  div
+    width: 100%
 .CardName
   margin-bottom: 0
 .CardDescription
   margin-top: 0
   font-size: 0.7rem
   color: theme.$col-gray
+  min-width: 10rem
