@@ -23,6 +23,7 @@ body
   color: theme.$col-fg
   font-family: Arial, Helvetica, sans-serif
   margin: 0
+
 h1
   color: theme.$col-accent
   letter-spacing: 0.2rem
@@ -46,6 +47,8 @@ a
   padding: 5rem 10rem
   min-height: 100vh
   overflow-y: scroll
+  @include mobile-compat.mobile-only()
+    padding: 5rem 1rem
 #Header
   display: flex
   justify-content: space-between
