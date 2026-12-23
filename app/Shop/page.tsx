@@ -1,16 +1,19 @@
 "use client"
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { HBox, Spacer } from "../components/Box";
 import Card from "../components/Card";
 import { ScrollSelectorField } from "../components/fields/ScrollSelectorField";
 import TextField from "../components/fields/TextField";
 import { products } from "../ExampleValues";
 import Button from "../components/Button";
+import CartProvider, { CartContext, CartDispatchContext, useCartDispatch } from "./CartContext";
 
 export default function Shop() {
   const [search, setSearch] = useState("")
   const [tag, setTag] = useState("none")
   const [sort, setSort] = useState("A-Z")
+  const dispatch = useCartDispatch()
+
 
   //filters
   //tags
@@ -36,14 +39,14 @@ export default function Shop() {
         <ScrollSelectorField options={["A-Z", "Z-A", "Price >", "Price <"]} defaultValue={sort} onChange={setSort} />
       </HBox>
       <Spacer/>
-      <Button nerdFontClass="nf-fa-shopping_cart" />
+      <Button nerdFontClass="nf-fa-shopping_cart" onClick={()=>{dispatch({type:"Toggle Cart"})} } />
     </HBox>
     <div id="product-list" style={{
       display: "flex",
       gap: "3rem",
       justifyContent: "space-around"
     }}>
-      {sortedProducts.map((p, i) => <Card href={`/Shop/${p.id}`} key={i} name={p.name} description={p.shortDescription} image={p.imgPath} price={p.price} tags={p.tags} />)}
+      {sortedProducts.map((p, i) => <Card href={`/Shop/${p.id}`} key={i} product={p} />)}
     </div>
   </>
 }

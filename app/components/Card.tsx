@@ -1,34 +1,40 @@
+"use client"
 import Link from "next/link";
-import { HBox, VBox } from "./Box";
+import { HBox, Spacer, VBox } from "./Box";
+import Button from "./Button";
+import { CartDispatchContext, useCartDispatch } from "../Shop/CartContext";
+import { useContext } from "react";
+import { Product } from "../ExampleValues";
 
 interface CardProps{
-  image: string
-  name: string
-  description: string
-  price: number
-  tags: string[]
-  href: string
+  product: Product
+  href:string
 }
 
 export default function Card({
-  image,
-  name,
-  description,
-  price,
-  tags,
+  product,
   href
-}:CardProps) {
+}: CardProps) {
+  const dispatch  = useCartDispatch();
+
   return <Link href={href} style={{textDecoration:"none"}}>
     <VBox className="Card" align="flex-start">
-      <div className="CardImage product-image" style={{backgroundImage:`URL("/${image}"), URL("${image}")`}} />
-      <VBox className="CardInfo" align="flex-start" style={{width:"90%"}}>
-        <p className="CardName bolder">{name}</p>
-        <p className="CardDescription">{description}</p>
+      <div className="CardImage product-image" style={{backgroundImage:`URL("/${product.imgPath}"), URL("${product.imgPath}")`}} />
+      <VBox className="CardInfo" align="flex-start" style={{ width: "90%" }}>
+        <HBox justify="space-between" style={{maxWidth:"18rem", minWidth:"18rem"}}>
+          <VBox align="flex-start" >
+            <p className="CardName bolder">{product.name}</p>
+            <p className="CardDescription">{product.shortDescription}</p>
+          </VBox>
+          <Button mode="Blue" label="Add to cart" style={{ minWidth: "fit-content" }} onClick={() => {
+            dispatch({type:"Add", item:product})
+          }} />
+        </HBox>
         <HBox justify="space-between" style={{width:"100%"}}>
           <HBox className="tag-list" spacing={0.2}>
-            {tags.filter((t, i)=> tags.indexOf(t) === i).sort((a,b)=> a.toLocaleLowerCase().localeCompare(b.toLocaleLowerCase())).map(t => <p className="tag" key={t}>{t}</p>)}
+            {product.tags.filter((t, i)=> product.tags.indexOf(t) === i).sort((a,b)=> a.toLocaleLowerCase().localeCompare(b.toLocaleLowerCase())).map(t => <p className="tag" key={t}>{t}</p>)}
           </HBox>
-          <p className="CardPrice">{Math.floor(price*100)/100} $</p>
+          <p className="CardPrice">{Math.floor(product.price*100)/100} $</p>
         </HBox>
       </VBox>
     </VBox>

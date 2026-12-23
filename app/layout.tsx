@@ -5,6 +5,8 @@ import { HBox } from "./components/Box";
 import Header from "./components/statics/Header";
 import { AppContextProvider } from "./AppContext";
 import Aside from "./components/statics/Aside";
+import CartProvider from "./Shop/CartContext";
+import Cart from "./components/statics/Cart";
 
 const notoSans = Noto_Sans({
   variable: "--font-noto-sans",
@@ -29,16 +31,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${notoMono.variable} ${notoSans.variable}`}
     >
       <AppContextProvider>
-        <body className="">
-          <Header />
-          <Aside />
-          <div id="Article">
-            {children}
-          </div>
-          <HBox className="Footer">
-            <p>MIT License, Bloop Lab, 2026</p>
-          </HBox>
-        </body>
+        <CartProvider>
+          <body className="">
+            <Header />
+            <Aside />
+            <Cart/>
+            <div id="Article">
+              {children}
+            </div>
+            <HBox className="Footer">
+              <p>MIT License, Bloop Lab, 2026</p>
+            </HBox>
+          </body>
+        </CartProvider>
       </AppContextProvider>
     </html>
   );

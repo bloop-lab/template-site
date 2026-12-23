@@ -41,12 +41,12 @@ async function ProductContent({ params }: ProductPageProps) {
           <HBox spacing={1}>
             {product.tags.map((t, i) => <p className="tag" key={i}>{t}</p>)}
           </HBox>
-          <Button label="Purchase" fat mode="Blue" />
+          <Button label="ADD TO CART" fat mode="Blue" />
         </VBox>
       </HBox>
       <h2>Similar products</h2>
       <HBox className="similar-product-list" spacing={2}>
-        {productCorrelation.map(p => <Card key={p.id} href={`/Shop/${p.id}`} image={p.imgPath} name={p.name} description={p.shortDescription} price={p.price} tags={p.tags}></Card>) }
+        {productCorrelation.map(p => <Card key={p.id} href={`/Shop/${p.id}`} product={p}></Card>) }
       </HBox>
     </VBox>
   );
