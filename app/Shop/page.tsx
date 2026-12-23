@@ -1,10 +1,11 @@
 "use client"
 import { useState } from "react";
-import { HBox } from "../components/Box";
+import { HBox, Spacer } from "../components/Box";
 import Card from "../components/Card";
 import { ScrollSelectorField } from "../components/fields/ScrollSelectorField";
 import TextField from "../components/fields/TextField";
 import { products } from "../ExampleValues";
+import Button from "../components/Button";
 
 export default function Shop() {
   const [search, setSearch] = useState("")
@@ -27,12 +28,15 @@ export default function Shop() {
   return <>
     <HBox className="filter-options" spacing={3}>
       <TextField label="Search" width={30} value={search} onInput={setSearch} />
+      <Spacer/>
       <HBox spacing={1}>
         <label>Tag:</label>
         <ScrollSelectorField options={tags} defaultValue={tag} onChange={setTag} />
         <label>Sort by:</label>
         <ScrollSelectorField options={["A-Z", "Z-A", "Price >", "Price <"]} defaultValue={sort} onChange={setSort} />
       </HBox>
+      <Spacer/>
+      <Button nerdFontClass="nf-fa-shopping_cart" />
     </HBox>
     <div id="product-list" style={{
       display: "flex",
