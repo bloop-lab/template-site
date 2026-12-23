@@ -45,3 +45,12 @@ export function HBox({
     {...props}
   />
 }
+
+export function Spacer({ style, ...props}){
+  return <div className="Spacer"
+    style={{
+      ...style,
+      flexGrow: "1"
+    }}
+  />
+}
