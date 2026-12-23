@@ -2,6 +2,7 @@
 @use "theme.sass"
 @use "variables.sass"
 @use "components.sass"
+@use "mobile-compat.sass"
 
 @import "https://www.nerdfonts.com/assets/css/webfont.css";
 
@@ -91,6 +92,11 @@ a
 .Cart
   min-height: 80vh
   min-width: 50vw
+.CartItems
+  box-shadow: variables.$shadow-nested
+  width: 90%
+  min-height: 5rem
+  background-color: theme.$col-bg-soft
 
 #product-list
   display: "flex"
