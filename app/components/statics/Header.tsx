@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import { HBox } from "../Box";
+import { HBox, Spacer } from "../Box";
 import Button from "../Button";
 import { VDivider } from "../Divider";
 import { useAppContext } from "@/app/AppContext";
@@ -9,7 +9,7 @@ import { useAppContext } from "@/app/AppContext";
 export default function Header() {
   const { showSideBar, setShowSideBar } = useAppContext()
   return (
-    <HBox id="Header" justify="space-between">
+    <HBox id="Header">
       <HBox spacing={1}>
         <Link className="nf nf-md-circle_double" href="/" />
         <Button
@@ -23,6 +23,7 @@ export default function Header() {
           className={showSideBar ? "activated" : ""}
           nerdFontClass="nf-md-menu" blendMode="no-bg"/>
       </HBox>
+      <Spacer/>
       <HBox id="header-options" spacing={1}>
         <Link href="/About">About</Link>
         <VDivider />
