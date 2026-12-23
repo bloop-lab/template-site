@@ -395,4 +395,51 @@ export const products : Product[] = [
       "location"
     ]
   },
+  {
+    id:19,
+    name: "Sy",
+    shortDescription: "Greatest person I've ever met.",
+    description: ``,
+    specs: [
+      {
+        name: "Beautiful?",
+        description: "Absolutely."
+      },
+      {
+        name: "Amazing?",
+        description: "Most certainly."
+      },
+      {
+        name: "Hot?",
+        description: "As hell."
+      },
+      {
+        name: "Cute?",
+        description: "Adorable."
+      },
+      {
+        name: "Deserves?",
+        description: "everything."
+      },
+    ],
+    price: 9999.99,
+    imgPath: "sy.jpg",
+    tags: [
+      "irl",
+      "person",
+    ]
+  },
+  {
+    id:20,
+    name: "Nola",
+    shortDescription: "I made this :3",
+    description: ``,
+    specs: [],
+    price: 3,
+    imgPath: "nola.jpg",
+    tags: [
+      "irl",
+      "person",
+    ]
+  },
 ]

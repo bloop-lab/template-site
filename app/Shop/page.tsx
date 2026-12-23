@@ -9,6 +9,7 @@ import { products } from "../ExampleValues";
 export default function Shop() {
   const [search, setSearch] = useState("")
   const [tag, setTag] = useState("none")
+  const [sort, setSort] = useState("A-Z")
 
   //filters
   //tags
@@ -19,14 +20,18 @@ export default function Shop() {
   let filteredProducts = products
   if (search !== "") filteredProducts = filteredProducts.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
   if (tag !== "none") filteredProducts = filteredProducts.filter(p => p.tags.includes(tag))
-  const sortedProducts = filteredProducts.sort((a, b) => a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase()))
-
+  let sortedProducts = filteredProducts
+  if (sort.includes("Price")) sortedProducts = sortedProducts.sort((b, a) => sort === "Price >" ? a.price - b.price : b.price - a.price)
+  if (sort === "A-Z") sortedProducts.sort((a, b) => a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase()))
+  if (sort === "Z-A") sortedProducts.sort((a, b) => b.name.toLocaleLowerCase().localeCompare(a.name.toLocaleLowerCase()))
   return <>
     <HBox className="filter-options" spacing={3}>
       <TextField label="Search" width={30} value={search} onInput={setSearch} />
       <HBox spacing={1}>
         <label>Tag:</label>
         <ScrollSelectorField options={tags} defaultValue={tag} onChange={setTag} />
+        <label>Sort by:</label>
+        <ScrollSelectorField options={["A-Z", "Z-A", "Price >", "Price <"]} defaultValue={sort} onChange={setSort} />
       </HBox>
     </HBox>
     <div id="product-list" style={{

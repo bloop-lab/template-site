@@ -13,12 +13,17 @@ interface ProductPageProps {
 async function ProductContent({ params }: ProductPageProps) {
   const { id } = await params;
   const product = products.find(p => p.id === (Number(id)));
-  const productCorrelation = products.filter(p=>p !== product).map(p => {
-    return {
-      ...p,
-      correlation: p.tags.filter(t => product?.tags.includes(t)).length
-    }
-  }).filter(p=>p.correlation > 0).sort((a, b) => b.correlation - a.correlation)
+  const productCorrelation = products
+    .filter(p => p !== product)
+    .map(p => {
+      return {
+        ...p,
+        correlation: p.tags.filter(t => product?.tags.includes(t)).length
+      }
+    })
+    .filter(p => p.correlation > 0)
+    .sort((a, b) => b.correlation - a.correlation)
+    .slice(0, 10)
 
   if (!product) {
     notFound();
@@ -27,7 +32,7 @@ async function ProductContent({ params }: ProductPageProps) {
   return (
     <VBox align="flex-start" spacing={3}>
       <HBox spacing={2} align="flex-start" >
-        <div className="product-image product-details-image" style={{backgroundImage:`URL("${product.imgPath}")`}} />
+        <div className="product-image product-details-image" style={{backgroundImage:`URL(/${product.imgPath}), URL("${product.imgPath}")`}} />
         <VBox style={{width:"50%"}} align="flex-start">
           <h2 style={{ width: "100%" }}>{product.name} ({ product.price}$ CAD)</h2>
           <p className="subtext">{product.shortDescription}</p>
