@@ -1,14 +1,15 @@
-
 import { HBox, VBox } from "@/app/components/Box";
-import Button from "@/app/components/Button";
 import Card from "@/app/components/Card";
 import { products } from "@/app/ExampleValues";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ShopClientButtons } from "./clientComponents";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
+
+
 
 async function ProductContent({ params }: ProductPageProps) {
   const { id } = await params;
@@ -41,7 +42,9 @@ async function ProductContent({ params }: ProductPageProps) {
           <HBox spacing={1}>
             {product.tags.map((t, i) => <p className="tag" key={i}>{t}</p>)}
           </HBox>
-          <Button label="ADD TO CART" fat mode="Blue" />
+          <HBox spacing={1}>
+            <ShopClientButtons product={product} />
+          </HBox>
         </VBox>
       </HBox>
       <h2>Similar products</h2>

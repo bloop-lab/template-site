@@ -4,6 +4,7 @@
 
 @use "variables.sass"
 @use "theme.sass"
+@use "mobile-compat.sass"
 
 //this is a div with content-writable
 .TextFieldWrapper
@@ -263,7 +264,7 @@
 
 
 .Card
-  width: 20rem
+  min-width: 20rem
   background-color: theme.$col-bg-hard
   border: variables.$border-rim
   border-radius: variables.$border-radius
@@ -295,11 +296,16 @@
 
 
 .Cart
-  min-height: 80vh
-  min-width: 50vw
+  height: 80vh
+  width: 50vw
+  @include mobile-compat.mobile-only()
+    width: 95vw
+    height: 80vh
 .CartItems
+  padding-right: 1rem
   width: 90%
   min-height: 5rem
+  overflow-y: scroll
 .CartItem
   width: 100%
 .CartItemDesc
@@ -309,3 +315,9 @@
   background-color: theme.$col-bg-soft
   h2
     color: theme.$col-fg
+.CartImage
+  width: 25rem
+  height: 20rem
+  border-radius: variables.$border-radius
+  border: variables.$border-rim
+  box-shadow: variables.$shadow-fg

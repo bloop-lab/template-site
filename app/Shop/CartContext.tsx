@@ -1,10 +1,16 @@
-"use client";
-import { createContext, Dispatch, ReactNode, useContext, useReducer } from "react";
+"use client"
+import { createContext, Dispatch, ReactNode, useContext, useEffect, useReducer, useState } from "react";
 import { Product } from "../ExampleValues";
+
+export interface CartState{
+  items: CartItem[],
+  showCart: boolean,
+  loaded: boolean
+}
 
 export interface CartItem{
   count: number,
-  product: Product
+  product: Product,
 }
 
 export type CartAction =
@@ -14,17 +20,15 @@ export type CartAction =
   | { type: "Show Cart" }
   | { type: "Hide Cart" }
   | { type: "Toggle Cart" }
+  | { type: "Hydrate", items: CartItem[] }
 
-export function cartReducer({
-  items,
-  showCart = false
-}: { items: CartItem[], showCart: boolean}, action: CartAction):{items:CartItem[], showCart:boolean} {
+export function cartReducer(c: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'Add': {
-      if (!items.find(i => i.product === action.item)) return { items: [...items, {count:1, product:action.item}], showCart:showCart}
+      if (!c.items.find(i => i.product.id === action.item.id)) return { ...c, items: [...c.items, {count:1, product:action.item}]}
       return {
-        showCart: showCart,
-        items: items.map(i => {
+        ...c,
+        items: c.items.map(i => {
           if (i.product.id === action.item.id) {
             return { ...i, count: i.count + 1 }
           } else {
@@ -34,43 +38,63 @@ export function cartReducer({
       }
     }
     case 'Remove': {
-      if (!items.find(i => i.product === action.item)) return { items: items, showCart:showCart}
+      if (!c.items.find(i => i.product.id === action.item.id)) return c
       return {
-        showCart: showCart,
-        items: items.map(i => {
+        ...c,
+        items: c.items.map(i => {
           if (i.product.id === action.item.id) {
-            return { ...i, count: Math.max(i.count - 1, 0) }
+            return { ...i, count: Math.max(i.count - 1, 1) }
           } else {
             return i
           }
-        })
+        }),
       }
     }
     case 'Delete': {
-      return {showCart: showCart, items: items.filter(i => i.product.id !== action.item?.id) }
+      return {...c, items: c.items.filter(i => i.product.id !== action.item?.id) }
     }
     case "Toggle Cart": {
-      return {items:items, showCart:!showCart}
+      return {...c, showCart:!c.showCart}
     }
     case "Hide Cart": {
-      return {items:items, showCart:false}
+      return {...c, showCart:false}
     }
     case "Show Cart": {
-      return {items:items, showCart:true}
+      return {...c, showCart:true}
+    }
+    case "Hydrate": {
+      return {...c, items:action.items, loaded:true}
     }
     default: {
-      return {items:items, showCart:showCart}
+      return c
     }
   }
 }
 
-export const CartContext = createContext<{ items: CartItem[], showCart: boolean} | null>(null)
+export const CartContext = createContext<CartState | null>(null)
 export const CartDispatchContext = createContext<Dispatch<CartAction> | null>(null)
 
 export default function CartProvider({children}:{children:ReactNode}) {
-  const [items, dispatch] = useReducer(cartReducer, {showCart:false, items:[]})
+  const [state, dispatch] = useReducer(
+    cartReducer,
+    { showCart: false, items: [], loaded:false})
+  // Load once, after hydration
+    useEffect(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("cartItems") ?? "null")
+        if (saved?.items) dispatch({ type: "Hydrate", items: saved.items })
+      } catch {
+        // ignore corrupted or unavailable storage
+      }
+    }, [])
+
+  useEffect(() => {
+    if (!state.loaded) return
+    localStorage.setItem("cartItems", JSON.stringify(state))
+  }, [state])
+
   return (
-    <CartContext value={items}>
+    <CartContext value={state}>
       <CartDispatchContext value={dispatch}>
         { children }
       </CartDispatchContext>

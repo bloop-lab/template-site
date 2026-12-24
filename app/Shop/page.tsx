@@ -6,13 +6,14 @@ import { ScrollSelectorField } from "../components/fields/ScrollSelectorField";
 import TextField from "../components/fields/TextField";
 import { products } from "../ExampleValues";
 import Button from "../components/Button";
-import CartProvider, { CartContext, CartDispatchContext, useCartDispatch } from "./CartContext";
+import CartProvider, { CartContext, CartDispatchContext, useCart, useCartDispatch } from "./CartContext";
 
 export default function Shop() {
   const [search, setSearch] = useState("")
   const [tag, setTag] = useState("none")
   const [sort, setSort] = useState("A-Z")
   const dispatch = useCartDispatch()
+  const cart = useCart()
 
 
   //filters
@@ -38,8 +39,15 @@ export default function Shop() {
         <label>Sort by:</label>
         <ScrollSelectorField options={["A-Z", "Z-A", "Price >", "Price <"]} defaultValue={sort} onChange={setSort} />
       </HBox>
-      <Spacer/>
-      <Button nerdFontClass="nf-fa-shopping_cart" onClick={()=>{dispatch({type:"Toggle Cart"})} } />
+      <Spacer />
+      <div style={{
+        display: "grid",
+        justifyContent: "center",
+        alignItems:"center"
+      }}>
+        <Button style={{gridArea:"1 / 1"}} nerdFontClass="nf-fa-shopping_cart" onClick={() => { dispatch({ type: "Toggle Cart" }) }} />
+        {cart.items.reduce((sum, i) => sum + i.count, 0) > 0 && !cart.showCart ? <p className="cart-notification" style={{ gridArea: "1 / 1" }}>{cart.items.reduce((sum, i) => sum + i.count, 0)}</p>:""}
+      </div>
     </HBox>
     <div id="product-list" style={{
       display: "flex",
