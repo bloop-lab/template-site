@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { HBox, Spacer, VBox } from "./Box";
 import Button from "./Button";
-import { CartDispatchContext, useCartDispatch } from "../Shop/CartContext";
+import { useCart, useCartDispatch } from "../Shop/CartContext";
 import { useContext } from "react";
 import { Product } from "../ExampleValues";
 
@@ -15,7 +15,8 @@ export default function Card({
   product,
   href
 }: CardProps) {
-  const dispatch  = useCartDispatch();
+  const dispatch = useCartDispatch();
+  const cart = useCart()
 
   return <VBox className="Card" align="flex-start">
     <Link href={href} className="CardImage" style={{textDecoration:"none"}} >
@@ -29,7 +30,9 @@ export default function Card({
         </VBox>
         <Spacer/>
         <Button mode="Blue" label="Add to cart" style={{ minWidth: "fit-content" }} onClick={() => {
-          dispatch({type:"Add", item:product})
+          dispatch({ type: "Add", item: product })
+          console.log("added a ", product.name)
+          console.log(cart)
         }} />
       </HBox>
       <HBox justify="space-between" style={{width:"100%"}}>

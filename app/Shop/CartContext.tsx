@@ -8,8 +8,8 @@ export interface CartItem{
 }
 
 export type CartAction =
-  | { type: "Create", item: Product }
   | { type: "Add", item: Product }
+  | { type: "Remove", item: Product }
   | { type: "Delete", item: Product }
   | { type: "Show Cart" }
   | { type: "Hide Cart" }
@@ -18,18 +18,28 @@ export type CartAction =
 export function cartReducer({
   items,
   showCart = false
-}: { items: CartItem[], showCart: boolean}, action: CartAction) {
+}: { items: CartItem[], showCart: boolean}, action: CartAction):{items:CartItem[], showCart:boolean} {
   switch (action.type) {
-    case 'Create': {
-      if (action.item) return { showCart:showCart, items:[...items, { count: 1, product: action.item }]}
-      else return {items:items, showCart:showCart}
-    }
     case 'Add': {
+      if (!items.find(i => i.product === action.item)) return { items: [...items, {count:1, product:action.item}], showCart:showCart}
       return {
         showCart: showCart,
         items: items.map(i => {
           if (i.product.id === action.item.id) {
             return { ...i, count: i.count + 1 }
+          } else {
+            return i
+          }
+        })
+      }
+    }
+    case 'Remove': {
+      if (!items.find(i => i.product === action.item)) return { items: items, showCart:showCart}
+      return {
+        showCart: showCart,
+        items: items.map(i => {
+          if (i.product.id === action.item.id) {
+            return { ...i, count: Math.max(i.count - 1, 0) }
           } else {
             return i
           }

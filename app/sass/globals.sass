@@ -92,14 +92,7 @@ a
   border: variables.$border-slight
   border-radius: variables.$border-radius
   padding: 1rem 0.5rem
-.Cart
-  min-height: 80vh
-  min-width: 50vw
-.CartItems
-  box-shadow: variables.$shadow-nested
-  width: 90%
-  min-height: 5rem
-  background-color: theme.$col-bg-soft
+
 
 #product-list
   display: "flex"
@@ -115,6 +108,9 @@ a
   height: 5rem
   border-bottom: variables.$border-rim
   margin-bottom: 2rem
+  .Spacer
+    @include mobile-compat.mobile-only()
+      display: none
 .product-image
   background-size: cover
   background-position: center
