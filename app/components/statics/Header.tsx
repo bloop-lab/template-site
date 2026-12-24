@@ -11,7 +11,7 @@ export default function Header() {
   return (
     <HBox id="Header">
       <HBox spacing={1}>
-        <Link className="nf nf-md-circle_double" href="/" />
+        <Link className="nf nf-md-circle_double" href="/" style={{textDecoration:"none"}} />
         <Button
           onClick={() => {
             setShowSideBar(!showSideBar)
@@ -25,9 +25,9 @@ export default function Header() {
       </HBox>
       <Spacer/>
       <HBox id="header-options" spacing={1}>
-        <Link href="/About">About</Link>
+        <Link href="/About" style={{textDecoration:"none"}}>About</Link>
         <VDivider />
-        <Link href="/Contact">Contact Us</Link>
+        <Link href="/Contact" style={{textDecoration:"none"}}>Contact Us</Link>
       </HBox>
     </HBox>
   )
