@@ -25,6 +25,8 @@ export default function Header() {
       </HBox>
       <Spacer/>
       <HBox id="header-options" spacing={1}>
+        <Link href="/Shop" style={{textDecoration:"none"}}>Shop</Link>
+        <VDivider />
         <Link href="/About" style={{textDecoration:"none"}}>About</Link>
         <VDivider />
         <Link href="/Contact" style={{textDecoration:"none"}}>Contact Us</Link>
