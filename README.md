@@ -28,6 +28,19 @@ git merge main
 
 **IMPORTANT - Never merge your template into main.**
 
+# Create new repo from a template
+```bash
+#Create a new repo using github and set the template to this repo.
+
+# add the remote and set as read-only
+git remote add template https://github.com/bloop-lab/template-site.git
+git remote set-url --push template no_push  # prevent accidental pushes   
+
+# To update your repo to the template
+git fetch template
+git merge template/main --allow-unrelated-histories   
+```
+
 # Launching, testing, building.
 
 ## Development server:
